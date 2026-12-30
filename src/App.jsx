@@ -28,16 +28,20 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  User,
   Users,
   Workflow,
   Wrench,
   X,
   Zap,
 } from 'lucide-react';
+import { useAuth } from './auth/AuthContext';
+import { AuthModal } from './components/AuthModal';
 import { BotAvatar } from './components/BotAvatar';
 import { BOT_AVATAR_VARIANTS } from './components/botAvatarVariants';
 import { DonationFab } from './components/DonationFab';
 import { DownloadsSection } from './components/DownloadsSection';
+import { LegalPage } from './components/LegalPages';
 import { ScreensSection } from './components/ScreensSection';
 
 const GITHUB_REPO = 'https://github.com/pepe-12321/cognisphere-bot';
@@ -415,6 +419,7 @@ function AppPreview() {
 }
 
 function Nav() {
+  const { user, profile, openAuth } = useAuth();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -456,10 +461,34 @@ function Nav() {
           ))}
         </nav>
         <div className="nav-actions">
-          <a className="btn btn-ghost btn-sm" href={GITHUB_REPO} target="_blank" rel="noreferrer">
+          <a className="btn btn-ghost btn-sm nav-github" href={GITHUB_REPO} target="_blank" rel="noreferrer">
             <Github size={15} />
             GitHub
           </a>
+          {user ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm nav-account-btn"
+              onClick={() => openAuth('account')}
+              title={user.email}
+            >
+              <span className="nav-account-avatar">
+                {(profile?.full_name || user.email || 'C').trim().slice(0, 1).toUpperCase()}
+              </span>
+              <span className="nav-account-label">
+                {profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || 'Account'}
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm nav-signin-btn"
+              onClick={() => openAuth('signin')}
+            >
+              <User size={14} />
+              Sign in
+            </button>
+          )}
           <a className="btn btn-primary btn-sm" href="#downloads">
             Download
             <Download size={14} />
@@ -484,6 +513,24 @@ function Nav() {
           ))}
           <a href={GITHUB_REPO} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             GitHub <ArrowUpRight size={14} />
+          </a>
+          <a
+            href="#account"
+            onClick={(event) => {
+              event.preventDefault();
+              setOpen(false);
+              openAuth(user ? 'account' : 'signin');
+            }}
+          >
+            {user ? (
+              <>
+                <User size={15} /> {profile?.full_name?.split(' ')[0] || user.email}
+              </>
+            ) : (
+              <>
+                <User size={15} /> Sign in / Create account
+              </>
+            )}
           </a>
           <a className="btn btn-primary" href="#downloads" onClick={() => setOpen(false)}>
             Download
@@ -551,6 +598,7 @@ function AnimatedNumber({ value, suffix = '' }) {
 }
 
 function Hero() {
+  const { user, profile, openAuth } = useAuth();
   const stats = [
     { value: 100, suffix: '%', label: 'local & encrypted', hint: 'Your chats never go through Supabase' },
     { value: 15, suffix: '', label: 'BYOK providers', hint: 'OpenRouter, OpenAI, Anthropic, Gemini, Groq…' },
@@ -595,15 +643,14 @@ function Hero() {
               Explore features
               <ArrowRight size={17} />
             </a>
-            <a
+            <button
+              type="button"
               className="btn btn-ghost btn-lg hero-github-link"
-              href={GITHUB_REPO}
-              target="_blank"
-              rel="noreferrer"
+              onClick={() => openAuth(user ? 'account' : 'signin')}
             >
-              <Github size={17} />
-              GitHub
-            </a>
+              <User size={17} />
+              {user ? profile?.full_name?.split(' ')[0] || 'Account' : 'Sign in'}
+            </button>
           </div>
           <div className="hero-proof">
             <div className="avatar-stack" aria-hidden="true">
@@ -984,6 +1031,7 @@ function FAQ() {
 }
 
 function Access() {
+  const { user, openAuth } = useAuth();
   return (
     <section className="access" id="access">
       <div className="container">
@@ -1005,10 +1053,14 @@ function Access() {
                 <Download size={17} />
                 Go to downloads
               </a>
-              <a className="btn btn-secondary btn-lg" href={GITHUB_REPO} target="_blank" rel="noreferrer">
-                <Github size={17} />
-                Follow on GitHub
-              </a>
+              <button
+                type="button"
+                className="btn btn-secondary btn-lg"
+                onClick={() => openAuth(user ? 'account' : 'signup')}
+              >
+                <User size={17} />
+                {user ? 'My account' : 'Create free account'}
+              </button>
             </div>
             <div className="platform-row">
               <span>
@@ -1074,6 +1126,8 @@ function Footer() {
             Website source
           </a>
           <a href="#faq">FAQ</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
           <a href="#downloads">Installers</a>
         </div>
         <div className="footer-col">
@@ -1099,7 +1153,7 @@ function Footer() {
   );
 }
 
-export default function App() {
+function LandingPage() {
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll('.reveal'));
     if (!('IntersectionObserver' in window)) {
@@ -1138,6 +1192,17 @@ export default function App() {
       </main>
       <Footer />
       <DonationFab />
+      <AuthModal />
     </>
   );
+}
+
+export default function App() {
+  const path =
+    typeof window !== 'undefined'
+      ? window.location.pathname.replace(/\/+$/, '') || '/'
+      : '/';
+  if (path === '/terms') return <LegalPage kind="terms" />;
+  if (path === '/privacy') return <LegalPage kind="privacy" />;
+  return <LandingPage />;
 }

@@ -35,6 +35,25 @@ npm run preview  # serves the production build
 - `public/` — favicon, Open Graph image and `robots.txt`.
 - `vercel.json` — security headers, installer downloads and asset caching.
 
+## Accounts and authentication
+
+The website uses the same Supabase project as the desktop app:
+
+- Email + password sign-up and sign-in, password recovery, and Google / GitHub OAuth.
+- Profile data stored in `public.profiles`: full name, email, accepted Terms version (`1.1`), and the `email_updates` preference.
+- Sign-in modal from the header, hero and access sections; account view to edit the name and opt in/out of product update emails.
+- Routes `/auth/callback`, `/reset-password`, `/terms` and `/privacy` are rewritten to the SPA by `vercel.json`.
+- Required environment variables (set in Vercel and `.env.local`): `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (or `VITE_SUPABASE_ANON_KEY`).
+
+To list users who opted in to product emails in Supabase:
+
+```sql
+select email, full_name, created_at
+from public.profiles
+where email_updates = true
+order by created_at;
+```
+
 ## Privacy
 
 The website uses no cookies, analytics or trackers. Fonts are served from the site itself.
