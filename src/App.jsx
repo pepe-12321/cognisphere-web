@@ -494,6 +494,16 @@ function Nav() {
             <Download size={14} />
           </a>
         </div>
+        <a
+          className="nav-mobile-github"
+          href={GITHUB_REPO}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Cognisphere Bot on GitHub"
+          title="Cognisphere Bot on GitHub"
+        >
+          <Github size={19} />
+        </a>
         <button
           type="button"
           className="nav-toggle"
@@ -1128,6 +1138,9 @@ function Footer() {
           <a href="#faq">FAQ</a>
           <a href="/terms">Terms</a>
           <a href="/privacy">Privacy</a>
+          <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
           <a href="#downloads">Installers</a>
         </div>
         <div className="footer-col">
