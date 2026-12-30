@@ -42,6 +42,7 @@ import { BOT_AVATAR_VARIANTS } from './components/botAvatarVariants';
 import { DonationFab } from './components/DonationFab';
 import { DownloadsSection } from './components/DownloadsSection';
 import { LegalPage } from './components/LegalPages';
+import { MobileHandoff } from './components/MobileHandoff';
 import { ScreensSection } from './components/ScreensSection';
 
 const GITHUB_REPO = 'https://github.com/pepe-12321/cognisphere-bot';
@@ -662,6 +663,17 @@ function Hero() {
               {user ? profile?.full_name?.split(' ')[0] || 'Account' : 'Sign in'}
             </button>
           </div>
+          <div className="hero-trust" aria-label="Trust and privacy">
+            <span>
+              <ShieldCheck size={14} /> Open source MIT
+            </span>
+            <span>·</span>
+            <span>Local-first · no telemetry</span>
+            <span>·</span>
+            <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
+              <Github size={14} /> View source
+            </a>
+          </div>
           <div className="hero-proof">
             <div className="avatar-stack" aria-hidden="true">
               {['azul-cloud', 'fucsia-triangle', 'mandarina-flower', 'uva-star', 'azul-fish'].map(
@@ -1193,6 +1205,7 @@ function LandingPage() {
       <Nav />
       <main>
         <Hero />
+        <MobileHandoff />
         <MascotBand />
         <Features />
         <HowItWorks />

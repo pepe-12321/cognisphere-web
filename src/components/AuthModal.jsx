@@ -506,7 +506,7 @@ export function AuthModal() {
               </span>
             </label>
             <EmailUpdatesCheckbox checked={emailUpdates} onChange={setEmailUpdates}>
-              Email me product updates and release news. You can turn this off at any time.
+              Email me product updates and release news. Optional and unchecked by default; you can unsubscribe in one click here at any time.
             </EmailUpdatesCheckbox>
             {savedMessage ? (
               <p className="auth-success">
