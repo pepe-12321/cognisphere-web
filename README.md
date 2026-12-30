@@ -2,6 +2,10 @@
 
 Sitio oficial de presentación de **Cognisphere Bot**, el copiloto de desarrollo local-first con agentes, grupos colaborativos, MCP, OpenCode y claves BYOK.
 
+- App de escritorio (código abierto, MIT): https://github.com/pepe-12321/cognisphere-bot
+- Web en producción: https://cognisphere-bot.vercel.app
+- Licencia de esta web: MIT (ver `LICENSE`).
+
 ## Stack
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/)

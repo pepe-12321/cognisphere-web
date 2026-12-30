@@ -39,8 +39,9 @@ import { BOT_AVATAR_VARIANTS } from './components/botAvatarVariants';
 import { DownloadsSection } from './components/DownloadsSection';
 import { ScreensSection } from './components/ScreensSection';
 
-const GITHUB_REPO = 'https://github.com/pepe-12321/cognisphere-web';
+const GITHUB_REPO = 'https://github.com/pepe-12321/cognisphere-bot';
 const GITHUB_ISSUES = `${GITHUB_REPO}/issues`;
+const WEB_REPO = 'https://github.com/pepe-12321/cognisphere-web';
 
 const NAV_LINKS = [
   { href: '#funciones', label: 'Funciones' },
@@ -1068,6 +1069,9 @@ function Footer() {
           </a>
           <a href={GITHUB_ISSUES} target="_blank" rel="noreferrer">
             Issues
+          </a>
+          <a href={WEB_REPO} target="_blank" rel="noreferrer">
+            Código de la web
           </a>
           <a href="#faq">Preguntas frecuentes</a>
           <a href="#descargas">Instaladores</a>

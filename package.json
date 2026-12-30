@@ -2,6 +2,12 @@
   "name": "cognisphere-web",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pepe-12321/cognisphere-web.git"
+  },
+  "homepage": "https://cognisphere-bot.vercel.app",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
