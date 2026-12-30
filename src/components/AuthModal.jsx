@@ -118,7 +118,7 @@ export function AuthModal() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
-  const [emailUpdates, setEmailUpdates] = useState(true);
+  const [emailUpdates, setEmailUpdates] = useState(false);
   const [termsGateChecked, setTermsGateChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
@@ -143,7 +143,7 @@ export function AuthModal() {
     setTermsGateChecked(false);
     if (view === 'signup') {
       setAgreeTerms(false);
-      setEmailUpdates(true);
+      setEmailUpdates(false);
     }
     if (view === 'account') {
       setFullName(profile?.full_name ?? '');
@@ -475,8 +475,12 @@ export function AuthModal() {
                 {(profile?.full_name || user.email || 'C').trim().slice(0, 1).toUpperCase()}
               </span>
               <div>
-                <strong>{displayName}</strong>
-                <span>Use this same account in the Cognisphere Bot desktop app.</span>
+                <strong>{profileLoading ? 'Cargando perfil…' : displayName}</strong>
+                <span>
+                  {profileLoading
+                    ? 'Un momento, estamos cargando tu perfil.'
+                    : 'Use this same account in the Cognisphere Bot desktop app.'}
+                </span>
               </div>
             </div>
             <label className="auth-field">

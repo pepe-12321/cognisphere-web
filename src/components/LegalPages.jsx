@@ -2,7 +2,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { PRIVACY_VERSION, TERMS_VERSION } from '../lib/supabase';
 
 const CONTACT_EMAIL =
-  (import.meta.env.VITE_LEGAL_CONTACT_EMAIL ?? '').trim() || 'legal@cognisphere.app';
+  (import.meta.env.VITE_LEGAL_CONTACT_EMAIL ?? '').trim() || 'dariopro.1212@gmail.com';
 
 function LegalShell({ kind, title, version, effective, children }) {
   return (

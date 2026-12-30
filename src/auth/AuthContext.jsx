@@ -212,7 +212,7 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const signUp = useCallback(async ({ fullName, email, password, emailUpdates = true }) => {
+  const signUp = useCallback(async ({ fullName, email, password, emailUpdates = false }) => {
     if (!supabase) throw new Error('Sign-up is not configured.');
     const acceptedAt = new Date().toISOString();
     const { data, error } = await supabase.auth.signUp({
