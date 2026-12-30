@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { BotAvatar } from './components/BotAvatar';
 import { BOT_AVATAR_VARIANTS } from './components/botAvatarVariants';
+import { DonationFab } from './components/DonationFab';
 import { DownloadsSection } from './components/DownloadsSection';
 import { ScreensSection } from './components/ScreensSection';
 
@@ -1136,6 +1137,7 @@ export default function App() {
         <Access />
       </main>
       <Footer />
+      <DonationFab />
     </>
   );
 }
