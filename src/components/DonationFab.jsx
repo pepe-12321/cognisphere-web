@@ -1,6 +1,6 @@
 import { ArrowUpRight, Heart, Sparkles } from 'lucide-react';
 
-const MERCADO_PAGO_URL = 'https://link.mercadopago.com.mx/cognisphere';
+const MERCADO_PAGO_URL = 'https://mpago.li/1XiSF8T';
 
 export function DonationFab() {
   return (
