@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,6 +11,7 @@ import {
   Code2,
   Command,
   Cpu,
+  Download,
   Eye,
   Folder,
   Github,
@@ -35,13 +36,16 @@ import {
 } from 'lucide-react';
 import { BotAvatar } from './components/BotAvatar';
 import { BOT_AVATAR_VARIANTS } from './components/botAvatarVariants';
+import { DownloadsSection } from './components/DownloadsSection';
+import { ScreensSection } from './components/ScreensSection';
 
 const GITHUB_REPO = 'https://github.com/pepe-12321/cognisphere-web';
 const GITHUB_ISSUES = `${GITHUB_REPO}/issues`;
 
 const NAV_LINKS = [
   { href: '#funciones', label: 'Funciones' },
-  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#descargas', label: 'Descargas' },
+  { href: '#pantallas', label: 'Pantallas' },
   { href: '#seguridad', label: 'Seguridad' },
   { href: '#roadmap', label: 'Roadmap' },
   { href: '#faq', label: 'FAQ' },
@@ -184,7 +188,7 @@ const FAQS = [
   },
   {
     q: '¿En qué plataformas está disponible?',
-    a: 'La beta actual se ha construido y probado en Linux (.deb y .AppImage). Windows y macOS están preparados en el pipeline de Tauri; el acceso beta se anunciará en GitHub.',
+    a: 'La beta v0.1.0 está disponible para Windows (instalador .exe y .msi), macOS universal (Apple Silicon e Intel, .dmg) y Linux (.deb, .rpm y .AppImage). Puedes descargarlos en la sección Descargas. Los instaladores aún no llevan firma de código de pago: en Windows verás SmartScreen → «Más información» → «Ejecutar de todas formas» y en macOS Gatekeeper → clic derecho → «Abrir»; está explicado con pantallas en la web.',
   },
 ];
 
@@ -213,8 +217,27 @@ function Brand({ compact = false }) {
 }
 
 function AppPreview() {
+  const handlePointerMove = (event) => {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty('--tilt-x', x.toFixed(3));
+    el.style.setProperty('--tilt-y', y.toFixed(3));
+  };
+  const handlePointerLeave = (event) => {
+    const el = event.currentTarget;
+    el.style.setProperty('--tilt-x', '0');
+    el.style.setProperty('--tilt-y', '0');
+  };
+
   return (
-    <div className="preview-shell" aria-label="Vista previa de Cognisphere Bot">
+    <div
+      className="preview-shell"
+      aria-label="Vista previa de Cognisphere Bot"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
       <div className="preview-glow" aria-hidden="true" />
       <div className="app-window">
         <div className="window-bar">
@@ -392,16 +415,35 @@ function AppPreview() {
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let raf = 0;
+    const onScroll = () => {
+      window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
     <header className={`site-nav ${scrolled ? 'scrolled' : ''}`}>
+      <span
+        className="nav-progress"
+        aria-hidden="true"
+        style={{ transform: `scaleX(${progress})` }}
+      />
       <div className="container nav-inner">
         <Brand compact />
         <nav className="nav-links" aria-label="Navegación principal">
@@ -416,9 +458,9 @@ function Nav() {
             <Github size={15} />
             GitHub
           </a>
-          <a className="btn btn-primary btn-sm" href="#acceso">
-            Acceso beta
-            <ArrowRight size={14} />
+          <a className="btn btn-primary btn-sm" href="#descargas">
+            Descargar
+            <Download size={14} />
           </a>
         </div>
         <button
@@ -441,8 +483,8 @@ function Nav() {
           <a href={GITHUB_REPO} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             GitHub <ArrowUpRight size={14} />
           </a>
-          <a className="btn btn-primary" href="#acceso" onClick={() => setOpen(false)}>
-            Acceso beta
+          <a className="btn btn-primary" href="#descargas" onClick={() => setOpen(false)}>
+            Descargar
           </a>
         </div>
       ) : null}
@@ -450,18 +492,87 @@ function Nav() {
   );
 }
 
+function AnimatedNumber({ value, suffix = '' }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setVisible(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return undefined;
+    if (value === 0) {
+      setDisplay(0);
+      return undefined;
+    }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(value);
+      return undefined;
+    }
+    const duration = 1100;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(value * eased));
+      if (progress < 1) raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [visible, value]);
+
+  return (
+    <span className="stat-value" ref={ref}>
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
 function Hero() {
+  const stats = [
+    { value: 100, suffix: '%', label: 'local y cifrado', hint: 'Tus chats nunca pasan por Supabase' },
+    { value: 15, suffix: '', label: 'proveedores BYOK', hint: 'OpenRouter, OpenAI, Anthropic, Gemini, Groq…' },
+    { value: 41, suffix: '', label: 'mascotas únicas', hint: 'Formas, colores y mirada que sigue al cursor' },
+    { value: 0, suffix: '', label: 'telemetría', hint: 'Sin analítica ni rastreadores' },
+  ];
+
   return (
     <section className="hero" id="top">
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-orb orb-one" aria-hidden="true" />
       <div className="hero-orb orb-two" aria-hidden="true" />
+      <div className="hero-orb orb-three" aria-hidden="true" />
+      <div className="hero-sparkles" aria-hidden="true">
+        {Array.from({ length: 9 }).map((_, index) => (
+          <span key={index} className={`spark spark-${index + 1}`} />
+        ))}
+      </div>
 
       <div className="container hero-inner">
         <div className="hero-copy">
           <div className="eyebrow-pill">
             <span className="pulse-dot" />
-            Local-first · BYOK · MCP · OpenCode
+            v0.1.0 disponible · Windows · macOS · Linux
           </div>
           <h1>
             Tu equipo de agentes,
@@ -474,13 +585,22 @@ function Hero() {
             conversaciones se quedan contigo.
           </p>
           <div className="hero-ctas">
-            <a className="btn btn-primary btn-lg" href="#funciones">
+            <a className="btn btn-primary btn-lg" href="#descargas">
+              Descargar ahora
+              <Download size={17} />
+            </a>
+            <a className="btn btn-secondary btn-lg" href="#funciones">
               Explorar funciones
               <ArrowRight size={17} />
             </a>
-            <a className="btn btn-secondary btn-lg" href={GITHUB_REPO} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-ghost btn-lg hero-github-link"
+              href={GITHUB_REPO}
+              target="_blank"
+              rel="noreferrer"
+            >
               <Github size={17} />
-              Ver en GitHub
+              GitHub
             </a>
           </div>
           <div className="hero-proof">
@@ -494,8 +614,8 @@ function Hero() {
               )}
             </div>
             <p>
-              <strong>41 mascotas.</strong> Grupos, memoria, skills, rutinas y aprobaciones
-              humanas. Sin telemetría.
+              <strong>Windows, macOS y Linux.</strong> 41 mascotas, grupos, memoria, skills, rutinas
+              y aprobaciones humanas. Sin telemetría.
             </p>
           </div>
         </div>
@@ -506,17 +626,12 @@ function Hero() {
       </div>
 
       <div className="container stat-strip">
-        {[
-          ['100%', 'local y cifrado', 'Tus chats nunca pasan por Supabase'],
-          ['15', 'proveedores BYOK', 'OpenRouter, OpenAI, Anthropic, Gemini, Groq…'],
-          ['41', 'mascotas únicas', 'Formas, colores y mirada que sigue al cursor'],
-          ['0', 'telemetría', 'Sin analítica ni rastreadores'],
-        ].map(([value, label, hint]) => (
-          <div className="stat" key={label}>
-            <span className="stat-value">{value}</span>
+        {stats.map((stat) => (
+          <div className="stat" key={stat.label}>
+            <AnimatedNumber value={stat.value} suffix={stat.suffix} />
             <div>
-              <strong>{label}</strong>
-              <span>{hint}</span>
+              <strong>{stat.label}</strong>
+              <span>{stat.hint}</span>
             </div>
           </div>
         ))}
@@ -565,6 +680,11 @@ function Features() {
                 className={`feature-card reveal color-${feature.color}`}
                 key={feature.title}
                 style={{ '--delay': `${Math.min(index, 6) * 45}ms` }}
+                onPointerMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+                  event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+                }}
               >
                 <span className="feature-icon">
                   <Icon size={20} strokeWidth={1.8} />
@@ -673,7 +793,7 @@ function Security() {
   return (
     <section className="section" id="seguridad">
       <div className="container security-grid">
-        <div className="security-copy reveal">
+        <div className="security-copy reveal reveal-left">
           <span className="section-kicker">Privacidad por diseño</span>
           <h2>Tus chats no son el producto.</h2>
           <p>
@@ -699,7 +819,7 @@ function Security() {
           </div>
         </div>
 
-        <div className="security-panel reveal" style={{ '--delay': '120ms' }}>
+        <div className="security-panel reveal reveal-right" style={{ '--delay': '120ms' }}>
           <div className="security-panel-head">
             <span className="shield-orbit">
               <ShieldCheck size={26} />
@@ -763,7 +883,7 @@ function Roadmap() {
         </div>
 
         <div className="roadmap-layout">
-          <div className="roadmap-card reveal">
+          <div className="roadmap-card reveal reveal-scale">
             <div className="roadmap-head">
               <span className="mini-kicker">Estado del producto</span>
               <h3>Lo que ya funciona hoy</h3>
@@ -781,7 +901,7 @@ function Roadmap() {
             </ul>
           </div>
 
-          <div className="principles-card reveal" style={{ '--delay': '100ms' }}>
+          <div className="principles-card reveal reveal-scale" style={{ '--delay': '100ms' }}>
             <span className="mini-kicker">Nuestros principios</span>
             <h3>Potente no significa opaco.</h3>
             <div className="principle">
@@ -848,7 +968,11 @@ function FAQ() {
                   <span>{item.q}</span>
                   <ChevronDown size={17} className="faq-chevron" />
                 </button>
-                {isOpen ? <p>{item.a}</p> : null}
+                <div className={`faq-answer ${isOpen ? 'open' : ''}`}>
+                  <div>
+                    <p>{item.a}</p>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -862,37 +986,38 @@ function Access() {
   return (
     <section className="access" id="acceso">
       <div className="container">
-        <div className="access-card reveal">
+        <div className="access-card reveal reveal-scale">
           <div className="access-glow" aria-hidden="true" />
           <div className="access-copy">
             <span className="eyebrow-pill">
               <span className="pulse-dot" />
-              Beta privada · Linux primero
+              v0.1.0 · Windows · macOS · Linux
             </span>
             <h2>Monta tu propio equipo de agentes.</h2>
             <p>
-              Estamos preparando los instaladores de Linux, Windows y macOS. Sigue el proyecto en
-              GitHub para ver el progreso, las notas de versión y cómo unirte a la beta.
+              Los instaladores ya están listos para los tres sistemas. Descarga tu versión y sigue
+              la guía visual de avisos de Windows o macOS: te explicamos exactamente qué pantalla
+              verás y cómo continuar.
             </p>
             <div className="hero-ctas">
-              <a className="btn btn-primary btn-lg" href={GITHUB_REPO} target="_blank" rel="noreferrer">
+              <a className="btn btn-primary btn-lg" href="#descargas">
+                <Download size={17} />
+                Ir a descargas
+              </a>
+              <a className="btn btn-secondary btn-lg" href={GITHUB_REPO} target="_blank" rel="noreferrer">
                 <Github size={17} />
                 Seguir en GitHub
-              </a>
-              <a className="btn btn-secondary btn-lg" href={GITHUB_ISSUES} target="_blank" rel="noreferrer">
-                Solicitar acceso
-                <ArrowUpRight size={16} />
               </a>
             </div>
             <div className="platform-row">
               <span>
-                <Terminal size={14} /> Linux · construido
+                <Check size={14} /> Windows · disponible
               </span>
               <span>
-                <Layers size={14} /> Windows · en preparación
+                <Check size={14} /> macOS · universal
               </span>
               <span>
-                <Globe size={14} /> macOS · en preparación
+                <Check size={14} /> Linux · disponible
               </span>
             </div>
           </div>
@@ -931,6 +1056,8 @@ function Footer() {
           <span>Producto</span>
           <a href="#funciones">Funciones</a>
           <a href="#como-funciona">Cómo funciona</a>
+          <a href="#descargas">Descargas</a>
+          <a href="#pantallas">Pantallas</a>
           <a href="#seguridad">Seguridad</a>
           <a href="#roadmap">Roadmap</a>
         </div>
@@ -943,7 +1070,7 @@ function Footer() {
             Issues
           </a>
           <a href="#faq">Preguntas frecuentes</a>
-          <a href="#acceso">Acceso beta</a>
+          <a href="#descargas">Instaladores</a>
         </div>
         <div className="footer-col">
           <span>Compromiso</span>
@@ -998,6 +1125,8 @@ export default function App() {
         <MascotBand />
         <Features />
         <HowItWorks />
+        <DownloadsSection />
+        <ScreensSection />
         <Security />
         <Roadmap />
         <FAQ />

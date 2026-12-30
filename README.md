@@ -20,11 +20,16 @@ npm run preview  # sirve la build de producción
 
 ## Estructura
 
-- `src/App.jsx` — landing completa: hero, funciones, cómo funciona, seguridad, roadmap, FAQ y acceso beta.
+- `src/App.jsx` — landing completa: hero, funciones, cómo funciona, descargas, pantallas reales, seguridad, roadmap, FAQ y acceso.
+- `src/components/DownloadsSection.jsx` — selector macOS / Windows / Linux, descargas de instaladores y simuladores interactivos de avisos de SmartScreen y Gatekeeper.
+- `src/components/ScreensSection.jsx` — galería de capturas reales con lightbox.
+- `src/components/PlatformLogos.jsx` — iconos de plataforma.
 - `src/styles.css` — sistema visual (tema oscuro, acentos cálidos, responsive y animaciones).
 - `src/components/BotAvatar.tsx` + `botAvatarVariants.ts` — mascotas SVG animadas de la app.
+- `public/downloads/` — instaladores v0.1.0 (Windows, macOS universal y Linux).
+- `public/screens/` — capturas de la app de escritorio.
 - `public/` — favicon, imagen Open Graph y `robots.txt`.
-- `vercel.json` — cabeceras de seguridad y caché de assets.
+- `vercel.json` — cabeceras de seguridad, descarga de instaladores y caché de assets.
 
 ## Privacidad
 
