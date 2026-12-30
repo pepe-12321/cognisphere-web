@@ -20,76 +20,76 @@ const PLATFORMS = {
     label: 'macOS',
     short: 'macOS',
     badge: 'Universal',
-    title: 'Cognisphere Bot para macOS',
-    subtitle: 'Un solo DMG que funciona en Apple Silicon y en Mac con Intel.',
-    requirement: 'macOS 10.15 o superior · x86_64 + arm64',
+    title: 'Cognisphere Bot for macOS',
+    subtitle: 'One DMG that works on both Apple Silicon and Intel Macs.',
+    requirement: 'macOS 10.15 or later · x86_64 + arm64',
     icon: AppleLogo,
     accent: 'blue',
     downloads: [
       {
-        label: 'Descargar DMG universal',
+        label: 'Download universal DMG',
         file: '/downloads/Cognisphere-Bot-0.1.0-universal.dmg',
         meta: 'DMG · 6.3 MB',
         primary: true,
       },
     ],
-    note: 'Abre el DMG, arrastra Cognisphere Bot a Aplicaciones y expulsa la imagen.',
+    note: 'Open the DMG, drag Cognisphere Bot to Applications and eject the image.',
   },
   windows: {
     label: 'Windows',
     short: 'Windows',
     badge: 'x64',
-    title: 'Cognisphere Bot para Windows',
-    subtitle: 'Instalación por usuario, sin permisos de administrador.',
-    requirement: 'Windows 10 u 11 · 64 bits',
+    title: 'Cognisphere Bot for Windows',
+    subtitle: 'Per-user install, no administrator permissions required.',
+    requirement: 'Windows 10 or 11 · 64-bit',
     icon: WindowsLogo,
     accent: 'cyan',
     downloads: [
       {
-        label: 'Descargar instalador .exe',
+        label: 'Download .exe installer',
         file: '/downloads/Cognisphere-Bot-0.1.0-x64-setup.exe',
         meta: 'NSIS · 2.5 MB',
         primary: true,
       },
       {
-        label: 'Descargar paquete .msi',
+        label: 'Download .msi package',
         file: '/downloads/Cognisphere-Bot-0.1.0-x64.msi',
         meta: 'MSI · 3.2 MB',
         primary: false,
       },
     ],
-    note: 'El .exe es la opción recomendada; usa el .msi si prefieres Windows Installer o un despliegue administrado.',
+    note: 'The .exe is the recommended option; use the .msi if you prefer Windows Installer or a managed deployment.',
   },
   linux: {
     label: 'Linux',
     short: 'Linux',
     badge: 'x64',
-    title: 'Cognisphere Bot para Linux',
-    subtitle: 'Paquetes nativos para Debian/Ubuntu, Fedora/RHEL y AppImage portable.',
-    requirement: 'Linux x86_64 · entorno de escritorio con WebKitGTK 4.1',
+    title: 'Cognisphere Bot for Linux',
+    subtitle: 'Native packages for Debian/Ubuntu, Fedora/RHEL and a portable AppImage.',
+    requirement: 'Linux x86_64 · desktop environment with WebKitGTK 4.1',
     icon: LinuxLogo,
     accent: 'amber',
     downloads: [
       {
-        label: 'Descargar paquete .deb',
+        label: 'Download .deb package',
         file: '/downloads/Cognisphere-Bot-0.1.0-amd64.deb',
         meta: 'Debian / Ubuntu · 4.0 MB',
         primary: true,
       },
       {
-        label: 'Descargar paquete .rpm',
+        label: 'Download .rpm package',
         file: '/downloads/Cognisphere-Bot-0.1.0-x86_64.rpm',
         meta: 'Fedora / RHEL · 4.0 MB',
         primary: false,
       },
       {
-        label: 'Descargar AppImage',
+        label: 'Download AppImage',
         file: '/downloads/Cognisphere-Bot-0.1.0-amd64.AppImage',
         meta: 'Portable · 79 MB',
         primary: false,
       },
     ],
-    note: 'El AppImage solo necesita permiso de ejecución: chmod +x y doble clic.',
+    note: 'The AppImage only needs execute permission: chmod +x and double-click.',
   },
 };
 
@@ -115,7 +115,7 @@ async function copyText(text) {
   }
 }
 
-function CopyButton({ text, label = 'Copiar' }) {
+function CopyButton({ text, label = 'Copy' }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -127,10 +127,10 @@ function CopyButton({ text, label = 'Copiar' }) {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
       }}
-      aria-label={copied ? 'Copiado' : label}
+      aria-label={copied ? 'Copied' : label}
     >
       {copied ? <Check size={13} /> : <Copy size={13} />}
-      <span>{copied ? 'Copiado' : label}</span>
+      <span>{copied ? 'Copied' : label}</span>
     </button>
   );
 }
@@ -143,51 +143,51 @@ function WindowsWarningDemo() {
   return (
     <div className="warn-demo">
       <div className="mock-badge">
-        <span className="mock-dot" /> Vista simulada · Windows SmartScreen
+        <span className="mock-dot" /> Simulated view · Windows SmartScreen
       </div>
 
-      <div className="smart-screen" role="group" aria-label="Simulación del aviso de Windows SmartScreen">
+      <div className="smart-screen" role="group" aria-label="Windows SmartScreen warning simulation">
         <div className="smart-top">
           <span className="smart-shield">
             <ShieldAlert size={26} />
           </span>
           <div>
-            <strong>Windows protegió tu PC</strong>
+            <strong>Windows protected your PC</strong>
             <p>
-              Microsoft Defender SmartScreen impidió que se iniciara una aplicación no reconocida.
-              Ejecutar esta aplicación puede exponer tu PC a riesgos.
+              Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running
+              this app might put your PC at risk.
             </p>
           </div>
         </div>
 
         <div className={`smart-details ${expanded ? 'show' : ''}`}>
           <div>
-            <span>Aplicación</span>
+            <span>App</span>
             <strong>Cognisphere Bot 0.1.0</strong>
           </div>
           <div>
-            <span>Editor</span>
-            <strong>Desconocido</strong>
+            <span>Publisher</span>
+            <strong>Unknown publisher</strong>
           </div>
           <div>
-            <span>Firma</span>
-            <strong>Sin firmar (beta)</strong>
+            <span>Signature</span>
+            <strong>Unsigned (beta)</strong>
           </div>
         </div>
 
         {launched ? (
           <div className="demo-success" role="status">
-            <CheckCircle2 size={16} /> Perfecto: se abrirá el asistente de instalación.
+            <CheckCircle2 size={16} /> Perfect: the installer wizard will open now.
           </div>
         ) : null}
 
         <div className="smart-actions">
           <button type="button" className="ss-btn ghost" onClick={() => { setExpanded(false); setLaunched(false); }}>
-            No ejecutar
+            Don&apos;t run
           </button>
           {!expanded ? (
             <button type="button" className="ss-btn link pulse-target" onClick={() => setExpanded(true)}>
-              Más información
+              More info
             </button>
           ) : (
             <button
@@ -195,18 +195,18 @@ function WindowsWarningDemo() {
               className="ss-btn danger"
               onClick={() => setLaunched(true)}
             >
-              Ejecutar de todas formas
+              Run anyway
             </button>
           )}
         </div>
       </div>
 
-      <ol className="warn-steps" aria-label="Pasos para instalar en Windows">
+      <ol className="warn-steps" aria-label="Steps to install on Windows">
         {[
-          { n: 1, text: <>Abre el archivo <code>Cognisphere-Bot-0.1.0-x64-setup.exe</code> descargado.</> },
-          { n: 2, text: <>Si sale la pantalla azul, pulsa <strong>Más información</strong>.</> },
-          { n: 3, text: <>Aparecerá el botón <strong>Ejecutar de todas formas</strong>: púlsalo.</> },
-          { n: 4, text: <>Sigue el asistente. La app se instala en tu usuario, sin administrador.</> },
+          { n: 1, text: <>Open the downloaded <code>Cognisphere-Bot-0.1.0-x64-setup.exe</code> file.</> },
+          { n: 2, text: <>If the blue screen appears, click <strong>More info</strong>.</> },
+          { n: 3, text: <>The <strong>Run anyway</strong> button appears: click it.</> },
+          { n: 4, text: <>Follow the wizard. The app installs for your user, with no administrator required.</> },
         ].map((step) => (
           <li
             key={step.n}
@@ -220,7 +220,7 @@ function WindowsWarningDemo() {
 
       <div className="warn-tip">
         <MousePointerClick size={15} />
-        <span>Prueba el simulador: pulsa primero «Más información» y después «Ejecutar de todas formas».</span>
+        <span>Try the simulator: click “More info” first and then “Run anyway”.</span>
       </div>
     </div>
   );
@@ -234,57 +234,57 @@ function MacWarningDemo() {
   return (
     <div className="warn-demo">
       <div className="mock-badge">
-        <span className="mock-dot" /> Vista simulada · macOS Gatekeeper
+        <span className="mock-dot" /> Simulated view · macOS Gatekeeper
       </div>
 
-      <div className="mac-dialog" role="group" aria-label="Simulación del aviso de Gatekeeper de macOS">
+      <div className="mac-dialog" role="group" aria-label="macOS Gatekeeper warning simulation">
         <div className="mac-dialog-bar">
           <span className="window-dots" aria-hidden="true">
             <span />
             <span />
             <span />
           </span>
-          <span>Seguridad de macOS</span>
+          <span>macOS Security</span>
         </div>
         <div className="mac-dialog-body">
           <span className="mac-dialog-icon">
             <ShieldAlert size={30} />
           </span>
           <div>
-            <strong>No se puede abrir «Cognisphere Bot»</strong>
-            <p>Apple no puede comprobar que no contenga software malicioso.</p>
+            <strong>“Cognisphere Bot” cannot be opened</strong>
+            <p>Apple cannot check it for malicious software.</p>
           </div>
         </div>
 
         {opened ? (
           <div className="demo-success" role="status">
-            <CheckCircle2 size={16} /> Perfecto: Cognisphere Bot se abrirá y quedará instalada.
+            <CheckCircle2 size={16} /> Perfect: Cognisphere Bot will open and stay installed.
           </div>
         ) : null}
 
         <div className="mac-dialog-actions">
           <button type="button" className="ss-btn ghost" onClick={() => setOpened(false)}>
-            Cancelar
+            Cancel
           </button>
           <button type="button" className="ss-btn primary-mac" onClick={() => setOpened(true)}>
-            Abrir
+            Open
           </button>
         </div>
       </div>
 
-      <ol className="warn-steps" aria-label="Pasos para instalar en macOS">
+      <ol className="warn-steps" aria-label="Steps to install on macOS">
         {[
-          { n: 1, text: <>Abre el <code>.dmg</code> y arrastra <strong>Cognisphere Bot</strong> a Aplicaciones.</> },
+          { n: 1, text: <>Open the <code>.dmg</code> and drag <strong>Cognisphere Bot</strong> to Applications.</> },
           {
             n: 2,
             text: (
               <>
-                Clic derecho sobre la app → <strong>Abrir</strong>. También sirve Ajustes del Sistema →
-                Privacidad y seguridad → <strong>Abrir igualmente</strong>.
+                Right-click the app → <strong>Open</strong>. System Settings → Privacy &amp; Security
+                → <strong>Open Anyway</strong> also works.
               </>
             ),
           },
-          { n: 3, text: <>En el diálogo, pulsa <strong>Abrir</strong>. La app arrancará con normalidad.</> },
+          { n: 3, text: <>In the dialog, click <strong>Open</strong>. The app will launch normally.</> },
         ].map((step) => (
           <li
             key={step.n}
@@ -299,7 +299,7 @@ function MacWarningDemo() {
       <div className="mac-terminal">
         <div className="mac-terminal-head">
           <span className="mini-kicker">
-            <Terminal size={12} /> Si macOS la marca como dañada o no aparece «Abrir»
+            <Terminal size={12} /> If macOS says the app is damaged or “Open” doesn&apos;t appear
           </span>
           <CopyButton text={command} />
         </div>
@@ -308,7 +308,7 @@ function MacWarningDemo() {
 
       <div className="warn-tip">
         <MousePointerClick size={15} />
-        <span>Solo la primera vez: macOS recuerda tu elección para las siguientes aperturas.</span>
+        <span>First time only: macOS remembers your choice for future launches.</span>
       </div>
     </div>
   );
@@ -319,7 +319,7 @@ function LinuxWarningDemo() {
     { label: 'Debian / Ubuntu (.deb)', cmd: 'sudo apt install ./Cognisphere-Bot-0.1.0-amd64.deb' },
     { label: 'Fedora / RHEL (.rpm)', cmd: 'sudo dnf install ./Cognisphere-Bot-0.1.0-x86_64.rpm' },
     {
-      label: 'AppImage portable',
+      label: 'Portable AppImage',
       cmd: 'chmod +x ./Cognisphere-Bot-0.1.0-amd64.AppImage && ./Cognisphere-Bot-0.1.0-amd64.AppImage',
     },
   ];
@@ -327,17 +327,17 @@ function LinuxWarningDemo() {
   return (
     <div className="warn-demo">
       <div className="mock-badge">
-        <span className="mock-dot" /> Linux no muestra aviso de SmartScreen
+        <span className="mock-dot" /> Linux does not show a SmartScreen warning
       </div>
 
-      <div className="linux-terminal" role="group" aria-label="Comandos de instalación para Linux">
+      <div className="linux-terminal" role="group" aria-label="Linux installation commands">
         <div className="linux-terminal-bar">
           <span className="window-dots" aria-hidden="true">
             <span />
             <span />
             <span />
           </span>
-          <span>terminal · instalar Cognisphere Bot</span>
+          <span>terminal · install Cognisphere Bot</span>
         </div>
         <div className="linux-terminal-body">
           {commands.map((item) => (
@@ -357,8 +357,8 @@ function LinuxWarningDemo() {
       <div className="warn-tip">
         <Sparkles size={15} />
         <span>
-          El .deb y el .rpm instalan dependencias del sistema; el AppImage es portable y no requiere
-          instalación.
+          The .deb and .rpm install system dependencies; the AppImage is portable and needs no
+          installation.
         </span>
       </div>
     </div>
@@ -373,17 +373,17 @@ export function DownloadsSection() {
   const activeIndex = PLATFORM_ORDER.indexOf(platform);
 
   return (
-    <section className="section downloads" id="descargas">
+    <section className="section downloads" id="downloads">
       <div className="downloads-glow glow-a" aria-hidden="true" />
       <div className="downloads-glow glow-b" aria-hidden="true" />
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">Descargas · v0.1.0</span>
-          <h2>Instaladores listos para tu equipo.</h2>
+          <span className="section-kicker">Downloads · v0.1.0</span>
+          <h2>Installers ready for your machine.</h2>
           <p>
-            Elige tu sistema y descarga. Como la beta aún no tiene certificados de firma de pago,
-            Windows y macOS mostrarán un aviso: aquí tienes la pantalla exacta y el botón que debes
-            pulsar para continuar.
+            Pick your system and download. Because the beta does not have paid code-signing
+            certificates yet, Windows and macOS will show a warning: here is the exact screen and
+            the button to click to continue.
           </p>
         </div>
 
@@ -392,15 +392,15 @@ export function DownloadsSection() {
             <ShieldAlert size={19} />
           </span>
           <div>
-            <strong>Beta sin firma de código</strong>
+            <strong>Beta without code signing</strong>
             <p>
-              No es malware ni un error de descarga. En Windows verás SmartScreen →{' '}
-              <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>. En macOS
-              verás Gatekeeper → clic derecho → <strong>Abrir</strong>.
+              This is not malware or a download error. On Windows you&apos;ll see SmartScreen →{' '}
+              <strong>More info</strong> → <strong>Run anyway</strong>. On macOS you&apos;ll see
+              Gatekeeper → right-click → <strong>Open</strong>.
             </p>
           </div>
-          <a href="#avisos" className="unsigned-link">
-            Ver avisos <span aria-hidden="true">↓</span>
+          <a href="#warnings" className="unsigned-link">
+            See warnings <span aria-hidden="true">↓</span>
           </a>
         </div>
 
@@ -408,7 +408,7 @@ export function DownloadsSection() {
           <div
             className="download-tabs"
             role="tablist"
-            aria-label="Elegir sistema operativo"
+            aria-label="Choose operating system"
             style={{ '--tab-index': activeIndex }}
           >
             <span className="download-tab-pill" aria-hidden="true" />
@@ -440,7 +440,7 @@ export function DownloadsSection() {
                   <Icon size={30} />
                 </span>
                 <div>
-                  <span className="mini-kicker">Versión 0.1.0 · Beta</span>
+                  <span className="mini-kicker">Version 0.1.0 · Beta</span>
                   <h3>{data.title}</h3>
                   <p>{data.subtitle}</p>
                 </div>
@@ -448,7 +448,7 @@ export function DownloadsSection() {
 
               <div className="download-meta-row">
                 <span>
-                  <ShieldCheck size={13} /> Compilado y verificado en CI
+                  <ShieldCheck size={13} /> Built and verified in CI
                 </span>
                 <span>
                   <Sparkles size={13} /> {data.requirement}
@@ -481,24 +481,24 @@ export function DownloadsSection() {
 
               <div className="download-checksum">
                 <span>
-                  <CheckCircle2 size={14} /> SHA-256 publicado con los instaladores y verificado en
-                  el repositorio.
+                  <CheckCircle2 size={14} /> SHA-256 published with the installers and verified in
+                  the repository.
                 </span>
               </div>
             </div>
 
-            <div className="download-warning" id="avisos">
+            <div className="download-warning" id="warnings">
               <div className="warning-head">
                 <span className="mini-kicker">
-                  <ShieldAlert size={13} /> Aviso de instalación
+                  <ShieldAlert size={13} /> Installation warning
                 </span>
-                <h3>Qué pantalla verás y qué pulsar</h3>
+                <h3>What screen you&apos;ll see and what to click</h3>
                 <p>
                   {platform === 'windows'
-                    ? 'SmartScreen protege tu PC ante ejecutables sin firmar. Es un aviso normal en una beta sin certificado.'
+                    ? 'SmartScreen protects your PC from unsigned executables. This is a normal warning for a beta without a certificate.'
                     : platform === 'macos'
-                      ? 'Gatekeeper avisa porque la app no está notarizada por Apple. Se abre una sola vez con este paso.'
-                      : 'En Linux no hay aviso de SmartScreen; solo instala el paquete o ejecuta el AppImage.'}
+                      ? 'Gatekeeper warns because the app is not notarized by Apple. You open it once with this step.'
+                      : 'Linux has no SmartScreen warning; just install the package or run the AppImage.'}
                 </p>
               </div>
 
@@ -511,7 +511,7 @@ export function DownloadsSection() {
                 className="reset-demo"
                 onClick={() => setResetKey((value) => value + 1)}
               >
-                <RotateCcw size={13} /> Reiniciar guía
+                <RotateCcw size={13} /> Reset guide
               </button>
             </div>
           </div>

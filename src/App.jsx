@@ -44,10 +44,10 @@ const GITHUB_ISSUES = `${GITHUB_REPO}/issues`;
 const WEB_REPO = 'https://github.com/pepe-12321/cognisphere-web';
 
 const NAV_LINKS = [
-  { href: '#funciones', label: 'Funciones' },
-  { href: '#descargas', label: 'Descargas' },
-  { href: '#pantallas', label: 'Pantallas' },
-  { href: '#seguridad', label: 'Seguridad' },
+  { href: '#features', label: 'Features' },
+  { href: '#downloads', label: 'Downloads' },
+  { href: '#screens', label: 'Screens' },
+  { href: '#security', label: 'Security' },
   { href: '#roadmap', label: 'Roadmap' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -56,78 +56,78 @@ const FEATURES = [
   {
     icon: Bot,
     color: 'blue',
-    title: 'Agentes con identidad propia',
-    text: 'Cada bot tiene nombre, rol, system prompt automático, memoria aprobada por ti y una mascota expresiva entre 41 variantes personalizables.',
-    tags: ['41 mascotas', 'Memoria con aprobación', 'System prompt automático'],
+    title: 'Agents with their own identity',
+    text: 'Every bot has a name, role, automatic system prompt, human-approved memory and an expressive mascot from 41 customizable variants.',
+    tags: ['41 mascots', 'Approved memory', 'Automatic system prompt'],
   },
   {
     icon: Users,
     color: 'pink',
-    title: 'Grupos que trabajan a la vez',
-    text: 'Todos los bots del grupo responden en paralelo y el primero aparece al instante. Menciones @Nombre, @everyone, respuestas, hilos y reacciones.',
-    tags: ['Streaming simultáneo', '@everyone', 'Hilos'],
+    title: 'Groups that work at the same time',
+    text: 'All bots in a group respond in parallel and the first reply appears instantly. @Name mentions, @everyone, replies, threads and reactions.',
+    tags: ['Simultaneous streaming', '@everyone', 'Threads'],
   },
   {
     icon: Workflow,
     color: 'amber',
-    title: 'Se comunican entre sí',
-    text: 'Un bot puede delegar en otro con handoffs tipados: tarea, límites y formato esperado. También puede publicar mensajes en un grupo.',
-    tags: ['message_agent', 'message_group', 'Cola de turnos'],
+    title: 'They talk to each other',
+    text: 'A bot can delegate to another with typed handoffs: task, bounds and expected format. It can also post messages to a group.',
+    tags: ['message_agent', 'message_group', 'Turn queue'],
   },
   {
     icon: Wrench,
     color: 'green',
-    title: 'MCP local y externo',
-    text: 'Lee y escribe en tu proyecto, ejecuta Git o comandos con aprobación y conecta Playwright, GitHub, Context7, Fetch, Memory o servidores propios.',
-    tags: ['stdio + HTTP', 'Permisos por servidor', 'Secretos en keychain'],
+    title: 'Local and external MCP',
+    text: 'Read and write in your project, run Git or commands with approval and connect Playwright, GitHub, Context7, Fetch, Memory or custom servers.',
+    tags: ['stdio + HTTP', 'Per-server permissions', 'Secrets in keychain'],
   },
   {
     icon: Terminal,
     color: 'violet',
-    title: 'OpenCode integrado',
-    text: 'Las tareas de programación pueden delegarse en OpenCode CLI con aprobación explícita, tarjetas en vivo y fallback inteligente si su modelo local falla.',
-    tags: ['Sesión persistente', 'Fallback gratuito', 'Modelo configurable'],
+    title: 'Integrated OpenCode',
+    text: 'Coding tasks can be delegated to OpenCode CLI with explicit approval, live cards and smart fallback when its local model fails.',
+    tags: ['Persistent session', 'Free fallback', 'Configurable model'],
   },
   {
     icon: Cpu,
     color: 'orange',
-    title: 'Router BYOK inteligente',
-    text: 'Trae tus propias claves de 15 proveedores. El router clasifica la tarea, elige el mejor modelo, rota, hace fallback y aprende qué modelos son más veloces.',
-    tags: ['15 proveedores', 'Modo rápido', 'Timeout 12 s'],
+    title: 'Smart BYOK router',
+    text: 'Bring your own keys from 15 providers. The router classifies the task, picks the best model, rotates, falls back and learns which models are fastest.',
+    tags: ['15 providers', 'Fast mode', '12 s timeout'],
   },
   {
     icon: Sparkles,
     color: 'pink',
-    title: 'Habilidades y rutinas',
-    text: 'Convierte procesos en skills reutilizables con permisos por bot y carga dinámica de herramientas. Programa rutinas locales para que trabajen por ti.',
-    tags: ['search_tools', 'Rutinas locales', 'Plantillas JSON'],
+    title: 'Skills and routines',
+    text: 'Turn processes into reusable skills with per-bot permissions and dynamic tool loading. Schedule local routines so they work for you.',
+    tags: ['search_tools', 'Local routines', 'JSON templates'],
   },
   {
     icon: ShieldCheck,
     color: 'green',
-    title: 'Privacidad por diseño',
-    text: 'Tus chats viven cifrados en tu equipo con AES-256-GCM. Las claves van al keychain del sistema. Supabase solo guarda tu cuenta y tu perfil.',
-    tags: ['0 telemetría', 'Copias .cogni', 'Sin nube de chats'],
+    title: 'Privacy by design',
+    text: 'Your chats live encrypted on your device with AES-256-GCM. Keys go to the OS keychain. Supabase only stores your account and profile.',
+    tags: ['Zero telemetry', '.cogni backups', 'No chat cloud'],
   },
 ];
 
 const STEPS = [
   {
     n: '01',
-    title: 'Crea tu equipo',
-    text: 'Empieza con Arquitecto y Revisor listos para usar. Crea bots nuevos, grupos y plantillas en segundos.',
+    title: 'Create your team',
+    text: 'Start with Architect and Reviewer ready to go. Create new bots, groups and templates in seconds.',
     icon: Users,
   },
   {
     n: '02',
-    title: 'Conecta tus herramientas',
-    text: 'Añade tus claves BYOK, vincula tu carpeta de proyecto, activa MCP y OpenCode. Tú decides qué puede tocar cada bot.',
+    title: 'Connect your tools',
+    text: 'Add your BYOK keys, link your project folder, enable MCP and OpenCode. You decide what each bot can touch.',
     icon: Wrench,
   },
   {
     n: '03',
-    title: 'Delega y aprueba',
-    text: 'Pide un plan, una revisión o una reparación. Los bots colaboran, te preguntan cuando dudan y esperan tu aprobación antes de actuar.',
+    title: 'Delegate and approve',
+    text: 'Ask for a plan, a review or a fix. Bots collaborate, ask you when unsure and wait for your approval before acting.',
     icon: CheckCircle2,
   },
 ];
@@ -135,61 +135,61 @@ const STEPS = [
 const SECURITY_POINTS = [
   {
     icon: Lock,
-    title: 'Cifrado en reposo',
-    text: 'Workspace, sesión, copias automáticas y fallbacks de claves usan AES-256-GCM.',
+    title: 'Encryption at rest',
+    text: 'Workspace, session, automatic backups and key fallbacks use AES-256-GCM.',
   },
   {
     icon: KeyRound,
-    title: 'Claves fuera del webview',
-    text: 'Las peticiones a proveedores salen desde Rust. Tu API key nunca llega al frontend ni al repositorio.',
+    title: 'Keys outside the webview',
+    text: 'Provider requests go out from Rust. Your API key never reaches the frontend or the repository.',
   },
   {
     icon: Eye,
-    title: 'Aprobaciones visibles',
-    text: 'Escrituras, comandos, MCP, OpenCode, memoria y preguntas se muestran como tarjetas claras antes de continuar.',
+    title: 'Visible approvals',
+    text: 'Writes, commands, MCP, OpenCode, memory and questions appear as clear cards before continuing.',
   },
   {
     icon: HardDrive,
-    title: 'Copias que son tuyas',
-    text: 'Exporta tu espacio en un archivo .cogni cifrado con contraseña (Argon2id) y restáuralo solo en tu cuenta.',
+    title: 'Backups that are yours',
+    text: 'Export your workspace to a password-encrypted .cogni file (Argon2id) and restore it only on your account.',
   },
 ];
 
 const ROADMAP = [
-  { label: 'Agentes, grupos y mensajería', status: 'Listo' },
-  { label: 'BYOK + router por tarea + modo rápido', status: 'Listo' },
-  { label: 'MCP local, externo y OpenCode', status: 'Listo' },
-  { label: 'Memoria con aprobación, skills y rutinas', status: 'Listo' },
-  { label: 'Plantillas, hilos, reacciones y @everyone', status: 'Listo' },
-  { label: 'Dictado y chat de voz', status: 'Próximamente' },
-  { label: 'Conectores Slack, Discord y Telegram', status: 'Próximamente' },
-  { label: 'Equipos, móvil y rutinas en la nube', status: 'Explorando' },
+  { label: 'Agents, groups and messaging', status: 'Ready' },
+  { label: 'BYOK + task router + fast mode', status: 'Ready' },
+  { label: 'Local MCP, external MCP and OpenCode', status: 'Ready' },
+  { label: 'Approval-based memory, skills and routines', status: 'Ready' },
+  { label: 'Templates, threads, reactions and @everyone', status: 'Ready' },
+  { label: 'Voice dictation and voice chat', status: 'Soon' },
+  { label: 'Slack, Discord and Telegram connectors', status: 'Soon' },
+  { label: 'Teams, mobile and cloud routines', status: 'Exploring' },
 ];
 
 const FAQS = [
   {
-    q: '¿Dónde se guardan mis conversaciones?',
-    a: 'En tu dispositivo, dentro de tu espacio local cifrado con AES-256-GCM. Supabase se usa únicamente para autenticación y para tu perfil (correo, nombre y aceptación de términos). Tus chats, agentes, memoria, skills y rutinas nunca se suben a Supabase.',
+    q: 'Where are my conversations stored?',
+    a: 'On your device, inside your local workspace encrypted with AES-256-GCM. Supabase is used only for authentication and your profile (email, name and terms acceptance). Your chats, agents, memory, skills and routines are never uploaded to Supabase.',
   },
   {
-    q: '¿Necesito pagar una suscripción o usar claves de Cognisphere?',
-    a: 'No. Cognisphere Bot es estrictamente BYOK: tú añades tus propias claves de OpenRouter, OpenAI, Anthropic, Gemini, Groq, Ollama u otro endpoint compatible. Sin claves funciona un modo simulado offline para probar la app.',
+    q: 'Do I need a subscription or Cognisphere keys?',
+    a: 'No. Cognisphere Bot is strictly BYOK: you add your own keys for OpenRouter, OpenAI, Anthropic, Gemini, Groq, Ollama or any compatible endpoint. Without keys, an offline simulated mode lets you try the app.',
   },
   {
-    q: '¿Qué diferencia hay con OpenBot o Grok Bot?',
-    a: 'Compartimos la idea de agentes duraderos que colaboran, delegan y usan herramientas. Cognisphere Bot lleva ese enfoque a un escritorio local-first: los datos y claves viven en tu equipo, tú aportas el modelo y cada acción sensible pasa por tu aprobación.',
+    q: 'How is it different from OpenBot or Grok Bot?',
+    a: 'We share the idea of durable agents that collaborate, delegate and use tools. Cognisphere Bot brings that approach to a local-first desktop: data and keys live on your machine, you provide the model and every sensitive action goes through your approval.',
   },
   {
-    q: '¿Los bots pueden hablar entre ellos y trabajar en grupo?',
-    a: 'Sí. En un grupo los bots responden simultáneamente y ven los mensajes anteriores. Un bot puede delegar en otro con message_agent (tarea, límites y formato esperado) o publicar en un grupo con message_group. Puedes dirigirte a uno con @Nombre o convocar a todos con @everyone.',
+    q: 'Can bots talk to each other and work in groups?',
+    a: 'Yes. In a group, bots respond simultaneously and see previous messages. A bot can delegate to another with message_agent (task, bounds and expected format) or post to a group with message_group. You can address one bot with @Name or call everyone with @everyone.',
   },
   {
-    q: '¿Puedo usar OpenCode y servidores MCP?',
-    a: 'Sí. Puedes conectar MCP locales (archivos, búsqueda, Git, comandos) y externos (Playwright, GitHub, Context7, Fetch, Memory, Sequential Thinking o personalizados). Las tareas de código pueden delegarse en OpenCode CLI. Las herramientas con escritura o comandos requieren tu aprobación.',
+    q: 'Can I use OpenCode and MCP servers?',
+    a: 'Yes. You can connect local MCP (files, search, Git, commands) and external MCP (Playwright, GitHub, Context7, Fetch, Memory, Sequential Thinking or custom). Coding tasks can be delegated to OpenCode CLI. Tools that write files or run commands require your approval.',
   },
   {
-    q: '¿En qué plataformas está disponible?',
-    a: 'La beta v0.1.0 está disponible para Windows (instalador .exe y .msi), macOS universal (Apple Silicon e Intel, .dmg) y Linux (.deb, .rpm y .AppImage). Puedes descargarlos en la sección Descargas. Los instaladores aún no llevan firma de código de pago: en Windows verás SmartScreen → «Más información» → «Ejecutar de todas formas» y en macOS Gatekeeper → clic derecho → «Abrir»; está explicado con pantallas en la web.',
+    q: 'Which platforms are available?',
+    a: 'Beta v0.1.0 is available for Windows (.exe and .msi installers), macOS universal (Apple Silicon and Intel, .dmg) and Linux (.deb, .rpm and .AppImage). You can download them in the Downloads section. The installers are not code-signed yet: on Windows you will see SmartScreen → More info → Run anyway, and on macOS Gatekeeper → right-click → Open; the website shows the exact screens.',
   },
 ];
 
@@ -208,7 +208,7 @@ function LogoMark({ size = 30 }) {
 
 function Brand({ compact = false }) {
   return (
-    <a href="#top" className="brand" aria-label="Cognisphere Bot, inicio">
+    <a href="#top" className="brand" aria-label="Cognisphere Bot, home">
       <LogoMark size={compact ? 28 : 32} />
       <span className="brand-name">
         Cognisphere <span>Bot</span>
@@ -235,7 +235,7 @@ function AppPreview() {
   return (
     <div
       className="preview-shell"
-      aria-label="Vista previa de Cognisphere Bot"
+      aria-label="Cognisphere Bot preview"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
@@ -247,9 +247,9 @@ function AppPreview() {
             <span />
             <span />
           </div>
-          <span className="window-title">Cognisphere Bot · Espacio local</span>
+          <span className="window-title">Cognisphere Bot · Local workspace</span>
           <span className="local-chip">
-            <Lock size={11} /> Solo local
+            <Lock size={11} /> Local only
           </span>
         </div>
 
@@ -260,46 +260,46 @@ function AppPreview() {
               <span>Cognisphere</span>
             </div>
             <div className="app-search">
-              <Search size={12} /> Buscar en tu espacio…
+              <Search size={12} /> Search your workspace…
             </div>
-            <p className="side-label">Tus bots</p>
+            <p className="side-label">Your bots</p>
             <div className="featured-bots">
               <div className="featured-bot">
                 <BotAvatar variant="azul-cloud" size={42} />
-                <span>Arquitecto</span>
+                <span>Architect</span>
               </div>
               <div className="featured-bot">
                 <BotAvatar variant="fucsia-triangle" size={42} />
-                <span>Revisor</span>
+                <span>Reviewer</span>
               </div>
             </div>
             <div className="side-list">
               <div className="side-item active">
                 <BotAvatar variant="carbon-circle" size={22} />
                 <div>
-                  <strong>Equipo de producción</strong>
-                  <span>Grupo · 3 bots</span>
+                  <strong>Production team</strong>
+                  <span>Group · 3 bots</span>
                 </div>
               </div>
               <div className="side-item">
                 <BotAvatar variant="azul-cloud" size={22} />
                 <div>
-                  <strong>Arquitecto</strong>
-                  <span>Diseña sistemas</span>
+                  <strong>Architect</strong>
+                  <span>Designs systems</span>
                 </div>
               </div>
               <div className="side-item">
                 <BotAvatar variant="fucsia-triangle" size={22} />
                 <div>
-                  <strong>Revisor</strong>
-                  <span>Bugs y riesgos</span>
+                  <strong>Reviewer</strong>
+                  <span>Bugs and risks</span>
                 </div>
               </div>
               <div className="side-item">
                 <BotAvatar variant="lima-cloud" size={22} />
                 <div>
                   <strong>Backend</strong>
-                  <span>Repara APIs</span>
+                  <span>Fixes APIs</span>
                 </div>
               </div>
             </div>
@@ -313,23 +313,23 @@ function AppPreview() {
             <div className="chat-head">
               <BotAvatar variant="carbon-circle" size={24} />
               <div className="chat-title">
-                <strong>Equipo de producción</strong>
-                <span>Grupo · 3 bots</span>
+                <strong>Production team</strong>
+                <span>Group · 3 bots</span>
               </div>
               <span className="parallel-pill">
-                <span /> En paralelo
+                <span /> In parallel
               </span>
             </div>
 
             <div className="chat-messages">
-              <div className="bubble-user">Revisad el backend y decid quién lo repara.</div>
+              <div className="bubble-user">Review the backend and decide who fixes it.</div>
 
               <div className="bot-row">
                 <BotAvatar variant="azul-cloud" size={24} />
                 <div className="bot-content">
-                  <span className="bot-author">Arquitecto</span>
+                  <span className="bot-author">Architect</span>
                   <div className="bubble-bot">
-                    He revisado la API. Hay dos endpoints sin tests; delego la corrección en{' '}
+                    I reviewed the API. Two endpoints have no tests; I&apos;m delegating the fix to{' '}
                     <strong>Backend</strong>.
                   </div>
                   <div className="mock-tool">
@@ -337,10 +337,10 @@ function AppPreview() {
                       <Workflow size={12} />
                     </span>
                     <div>
-                      <strong>Mensaje para Backend</strong>
-                      <span>Handoff · Tarea, límites y formato</span>
+                      <strong>Message to Backend</strong>
+                      <span>Handoff · Task, bounds and format</span>
                     </div>
-                    <span className="tool-status">Completado</span>
+                    <span className="tool-status">Completed</span>
                   </div>
                 </div>
               </div>
@@ -348,9 +348,9 @@ function AppPreview() {
               <div className="bot-row">
                 <BotAvatar variant="fucsia-triangle" size={24} />
                 <div className="bot-content">
-                  <span className="bot-author">Revisor</span>
+                  <span className="bot-author">Reviewer</span>
                   <div className="bubble-bot">
-                    Yo empiezo por los tests del endpoint de pagos y marco los riesgos bloqueantes.
+                    I&apos;ll start with tests for the payments endpoint and flag blocking risks.
                   </div>
                 </div>
               </div>
@@ -373,18 +373,18 @@ function AppPreview() {
                 <ShieldCheck size={15} />
               </span>
               <div className="approval-copy">
-                <strong>Permiso requerido</strong>
-                <span>Escribir archivo · src/api/payments.ts</span>
+                <strong>Permission required</strong>
+                <span>Write file · src/api/payments.ts</span>
               </div>
               <div className="approval-actions">
-                <span className="reject">Rechazar</span>
-                <span className="approve">Aprobar</span>
+                <span className="reject">Reject</span>
+                <span className="approve">Approve</span>
               </div>
             </div>
 
             <div className="composer-mock">
               <span className="composer-plus">+</span>
-              <span>Mensaje para Equipo de producción…</span>
+              <span>Message Production team…</span>
               <span className="composer-send">↑</span>
             </div>
           </div>
@@ -397,7 +397,7 @@ function AppPreview() {
         </span>
         <div>
           <strong>AES-256-GCM</strong>
-          <span>Cifrado en tu dispositivo</span>
+          <span>Encrypted on your device</span>
         </div>
       </div>
       <div className="float-card float-b">
@@ -405,8 +405,8 @@ function AppPreview() {
           <Zap size={15} />
         </span>
         <div>
-          <strong>Modo rápido</strong>
-          <span>Timeout de 12 s · modelos veloces</span>
+          <strong>Fast mode</strong>
+          <span>12 s timeout · fast models</span>
         </div>
       </div>
     </div>
@@ -447,7 +447,7 @@ function Nav() {
       />
       <div className="container nav-inner">
         <Brand compact />
-        <nav className="nav-links" aria-label="Navegación principal">
+        <nav className="nav-links" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
@@ -459,8 +459,8 @@ function Nav() {
             <Github size={15} />
             GitHub
           </a>
-          <a className="btn btn-primary btn-sm" href="#descargas">
-            Descargar
+          <a className="btn btn-primary btn-sm" href="#downloads">
+            Download
             <Download size={14} />
           </a>
         </div>
@@ -468,7 +468,7 @@ function Nav() {
           type="button"
           className="nav-toggle"
           onClick={() => setOpen((value) => !value)}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
@@ -484,8 +484,8 @@ function Nav() {
           <a href={GITHUB_REPO} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             GitHub <ArrowUpRight size={14} />
           </a>
-          <a className="btn btn-primary" href="#descargas" onClick={() => setOpen(false)}>
-            Descargar
+          <a className="btn btn-primary" href="#downloads" onClick={() => setOpen(false)}>
+            Download
           </a>
         </div>
       ) : null}
@@ -551,10 +551,10 @@ function AnimatedNumber({ value, suffix = '' }) {
 
 function Hero() {
   const stats = [
-    { value: 100, suffix: '%', label: 'local y cifrado', hint: 'Tus chats nunca pasan por Supabase' },
-    { value: 15, suffix: '', label: 'proveedores BYOK', hint: 'OpenRouter, OpenAI, Anthropic, Gemini, Groq…' },
-    { value: 41, suffix: '', label: 'mascotas únicas', hint: 'Formas, colores y mirada que sigue al cursor' },
-    { value: 0, suffix: '', label: 'telemetría', hint: 'Sin analítica ni rastreadores' },
+    { value: 100, suffix: '%', label: 'local & encrypted', hint: 'Your chats never go through Supabase' },
+    { value: 15, suffix: '', label: 'BYOK providers', hint: 'OpenRouter, OpenAI, Anthropic, Gemini, Groq…' },
+    { value: 41, suffix: '', label: 'unique mascots', hint: 'Shapes, colors and eyes that follow your cursor' },
+    { value: 0, suffix: '', label: 'telemetry', hint: 'No analytics or trackers' },
   ];
 
   return (
@@ -573,25 +573,25 @@ function Hero() {
         <div className="hero-copy">
           <div className="eyebrow-pill">
             <span className="pulse-dot" />
-            v0.1.0 disponible · Windows · macOS · Linux
+            v0.1.0 available · Windows · macOS · Linux
           </div>
           <h1>
-            Tu equipo de agentes,
+            Your team of agents,
             <br />
-            <span className="gradient-text">en tu propia máquina.</span>
+            <span className="gradient-text">on your own machine.</span>
           </h1>
           <p className="hero-lead">
-            Cognisphere Bot reúne bots con personalidad, grupos que colaboran en paralelo,
-            herramientas MCP y OpenCode en un escritorio privado. Tú traes las claves. Tus
-            conversaciones se quedan contigo.
+            Cognisphere Bot brings together bots with personality, groups that collaborate in
+            parallel, MCP tools and OpenCode on a private desktop. You bring the keys. Your
+            conversations stay with you.
           </p>
           <div className="hero-ctas">
-            <a className="btn btn-primary btn-lg" href="#descargas">
-              Descargar ahora
+            <a className="btn btn-primary btn-lg" href="#downloads">
+              Download now
               <Download size={17} />
             </a>
-            <a className="btn btn-secondary btn-lg" href="#funciones">
-              Explorar funciones
+            <a className="btn btn-secondary btn-lg" href="#features">
+              Explore features
               <ArrowRight size={17} />
             </a>
             <a
@@ -615,8 +615,8 @@ function Hero() {
               )}
             </div>
             <p>
-              <strong>Windows, macOS y Linux.</strong> 41 mascotas, grupos, memoria, skills, rutinas
-              y aprobaciones humanas. Sin telemetría.
+              <strong>Windows, macOS and Linux.</strong> 41 mascots, groups, memory, skills, routines
+              and human approvals. Zero telemetry.
             </p>
           </div>
         </div>
@@ -644,7 +644,7 @@ function Hero() {
 function MascotBand() {
   const showcase = BOT_AVATAR_VARIANTS.slice(0, 18);
   return (
-    <section className="mascot-band" aria-label="Mascotas de Cognisphere Bot">
+    <section className="mascot-band" aria-label="Cognisphere Bot mascots">
       <div className="mascot-track">
         {[0, 1].map((copy) => (
           <div className="mascot-set" key={copy} aria-hidden={copy === 1}>
@@ -662,14 +662,14 @@ function MascotBand() {
 
 function Features() {
   return (
-    <section className="section" id="funciones">
+    <section className="section" id="features">
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">Todo el poder, sin la nube</span>
-          <h2>Un equipo completo dentro de tu escritorio.</h2>
+          <span className="section-kicker">All the power, none of the cloud</span>
+          <h2>A complete team inside your desktop.</h2>
           <p>
-            Diseñado para desarrollar, revisar y organizar trabajo real. Cada pieza está pensada
-            para que tú mantengas el control y tus datos no salgan de tu equipo.
+            Built to develop, review and organize real work. Every piece is designed so you stay in
+            control and your data never leaves your machine.
           </p>
         </div>
 
@@ -708,14 +708,13 @@ function Features() {
 
 function HowItWorks() {
   return (
-    <section className="section section-soft" id="como-funciona">
+    <section className="section section-soft" id="how-it-works">
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">De la idea al resultado</span>
-          <h2>Tres pasos. Nada sale de tu equipo.</h2>
+          <span className="section-kicker">From idea to result</span>
+          <h2>Three steps. Nothing leaves your machine.</h2>
           <p>
-            Sin servidores intermedios ni configuraciones eternas. Conecta lo que ya usas y empieza
-            a delegar.
+            No middle servers, no endless setup. Connect what you already use and start delegating.
           </p>
         </div>
         <div className="steps-grid">
@@ -743,44 +742,44 @@ function HowItWorks() {
         <div className="workflow-strip reveal">
           <div className="workflow-copy">
             <span className="mini-kicker">
-              <Command size={13} /> Hecho para desarrolladores
+              <Command size={13} /> Built for developers
             </span>
-            <h3>Tu proyecto, tus reglas, tus herramientas.</h3>
+            <h3>Your project, your rules, your tools.</h3>
             <p>
-              Vincula una carpeta local y deja que los agentes inspeccionen archivos, busquen texto,
-              consulten Git o ejecuten comandos. Las escrituras y los comandos siempre pasan por una
-              tarjeta de aprobación. Las tareas de código pueden ir a OpenCode CLI.
+              Link a local folder and let agents inspect files, search text, check Git or run
+              commands. Writes and commands always go through an approval card. Coding tasks can be
+              handed to OpenCode CLI.
             </p>
             <ul className="check-list">
               <li>
-                <Check size={15} /> Herramientas MCP confinadas a la carpeta vinculada
+                <Check size={15} /> MCP tools confined to the linked folder
               </li>
               <li>
-                <Check size={15} /> OpenCode con streaming JSONL y tarjetas en vivo
+                <Check size={15} /> OpenCode with JSONL streaming and live cards
               </li>
               <li>
-                <Check size={15} /> Proveedor MCP externo con política lectura/escritura propia
+                <Check size={15} /> External MCP provider with its own read/write policy
               </li>
             </ul>
           </div>
-          <div className="terminal-card" aria-label="Ejemplo de configuración local">
+          <div className="terminal-card" aria-label="Example local configuration">
             <div className="terminal-bar">
               <span className="terminal-dots">
                 <i />
                 <i />
                 <i />
               </span>
-              <span>cognisphere · espacio local</span>
+              <span>cognisphere · local workspace</span>
             </div>
             <pre>
               <code>
                 <span className="c-dim">$</span> cognisphere status{'\n'}
-                <span className="c-ok">✓</span> workspace cifrado <span className="c-dim">AES-256-GCM</span>{'\n'}
-                <span className="c-ok">✓</span> claves BYOK en <span className="c-dim">keychain del SO</span>{'\n'}
-                <span className="c-ok">✓</span> 4 bots · 1 grupo · 12 herramientas{'\n'}
-                <span className="c-warn">→</span> write_file <span className="c-dim">requiere aprobación</span>{'\n'}
-                <span className="c-accent">●</span> OpenCode listo para programar{'\n'}
-                <span className="c-dim">Supabase:</span> solo cuenta y perfil
+                <span className="c-ok">✓</span> workspace encrypted <span className="c-dim">AES-256-GCM</span>{'\n'}
+                <span className="c-ok">✓</span> BYOK keys in <span className="c-dim">OS keychain</span>{'\n'}
+                <span className="c-ok">✓</span> 4 bots · 1 group · 12 tools{'\n'}
+                <span className="c-warn">→</span> write_file <span className="c-dim">requires approval</span>{'\n'}
+                <span className="c-accent">●</span> OpenCode ready to code{'\n'}
+                <span className="c-dim">Supabase:</span> account and profile only
               </code>
             </pre>
           </div>
@@ -792,15 +791,15 @@ function HowItWorks() {
 
 function Security() {
   return (
-    <section className="section" id="seguridad">
+    <section className="section" id="security">
       <div className="container security-grid">
         <div className="security-copy reveal reveal-left">
-          <span className="section-kicker">Privacidad por diseño</span>
-          <h2>Tus chats no son el producto.</h2>
+          <span className="section-kicker">Privacy by design</span>
+          <h2>Your chats are not the product.</h2>
           <p>
-            Cognisphere Bot es local-first de verdad: los agentes, prompts, grupos, memoria,
-            habilidades, rutinas y mensajes viven cifrados en tu dispositivo. Supabase solo
-            gestiona tu cuenta y tu perfil.
+            Cognisphere Bot is truly local-first: agents, prompts, groups, memory, skills, routines
+            and messages live encrypted on your device. Supabase only manages your account and
+            profile.
           </p>
           <div className="security-points">
             {SECURITY_POINTS.map((point) => {
@@ -826,41 +825,41 @@ function Security() {
               <ShieldCheck size={26} />
             </span>
             <div>
-              <span className="mini-kicker">Arquitectura local-first</span>
-              <h3>Lo que sale y lo que se queda</h3>
+              <span className="mini-kicker">Local-first architecture</span>
+              <h3>What leaves and what stays</h3>
             </div>
           </div>
           <div className="data-flow">
             <div className="flow-row stays">
               <span className="flow-dot" />
               <div>
-                <strong>Se queda en tu equipo</strong>
-                <p>Agentes · chats · grupos · memoria · skills · rutinas · archivos · copias</p>
+                <strong>Stays on your device</strong>
+                <p>Agents · chats · groups · memory · skills · routines · files · backups</p>
               </div>
-              <span className="flow-pill">Cifrado</span>
+              <span className="flow-pill">Encrypted</span>
             </div>
             <div className="flow-row leaves">
               <span className="flow-dot" />
               <div>
-                <strong>Va a Supabase</strong>
-                <p>Solo correo, nombre, sesión y aceptación de términos</p>
+                <strong>Goes to Supabase</strong>
+                <p>Only email, name, session and terms acceptance</p>
               </div>
-              <span className="flow-pill">Cuenta</span>
+              <span className="flow-pill">Account</span>
             </div>
             <div className="flow-row optional">
               <span className="flow-dot" />
               <div>
-                <strong>Sale solo si tú lo activas</strong>
-                <p>Contexto al proveedor BYOK, OpenCode o servidor MCP que configures</p>
+                <strong>Leaves only if you enable it</strong>
+                <p>Context sent to your BYOK provider, OpenCode or MCP server</p>
               </div>
-              <span className="flow-pill">Tú decides</span>
+              <span className="flow-pill">You decide</span>
             </div>
           </div>
           <div className="security-note">
             <Lock size={14} />
             <span>
-              Copias exportables <strong>.cogni</strong> con Argon2id + AES-256-GCM. Restauración
-              aislada por cuenta.
+              Exportable <strong>.cogni</strong> backups with Argon2id + AES-256-GCM. Restore
+              isolated per account.
             </span>
           </div>
         </div>
@@ -874,26 +873,26 @@ function Roadmap() {
     <section className="section section-soft" id="roadmap">
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">Inspirado en lo mejor de los agentes</span>
-          <h2>OpenBot y Grok Bot, llevados a tu escritorio.</h2>
+          <span className="section-kicker">Inspired by the best of agents</span>
+          <h2>OpenBot and Grok Bot, brought to your desktop.</h2>
           <p>
-            Tomamos las ideas que hacen útiles a los equipos de agentes —memoria, skills, rutinas,
-            handoffs, grupos y paleta de comandos— y las adaptamos a un modelo 100 % local-first
-            con tus propias claves.
+            We took the ideas that make agent teams useful —memory, skills, routines, handoffs,
+            groups and command palette— and adapted them to a 100% local-first model with your own
+            keys.
           </p>
         </div>
 
         <div className="roadmap-layout">
           <div className="roadmap-card reveal reveal-scale">
             <div className="roadmap-head">
-              <span className="mini-kicker">Estado del producto</span>
-              <h3>Lo que ya funciona hoy</h3>
+              <span className="mini-kicker">Product status</span>
+              <h3>What already works today</h3>
             </div>
             <ul className="roadmap-list">
               {ROADMAP.map((item) => (
-                <li key={item.label} className={item.status === 'Listo' ? 'done' : 'soon'}>
+                <li key={item.label} className={item.status === 'Ready' ? 'done' : 'soon'}>
                   <span className="roadmap-check">
-                    {item.status === 'Listo' ? <Check size={13} /> : <Clock size={13} />}
+                    {item.status === 'Ready' ? <Check size={13} /> : <Clock size={13} />}
                   </span>
                   <span>{item.label}</span>
                   <em>{item.status}</em>
@@ -903,34 +902,34 @@ function Roadmap() {
           </div>
 
           <div className="principles-card reveal reveal-scale" style={{ '--delay': '100ms' }}>
-            <span className="mini-kicker">Nuestros principios</span>
-            <h3>Potente no significa opaco.</h3>
+            <span className="mini-kicker">Our principles</span>
+            <h3>Powerful doesn&apos;t mean opaque.</h3>
             <div className="principle">
               <span>01</span>
               <div>
-                <strong>Tú eres el dueño del contexto</strong>
-                <p>Sin bloqueo de proveedor: cambia de modelo o de clave cuando quieras.</p>
+                <strong>You own your context</strong>
+                <p>No vendor lock-in: switch models or keys whenever you want.</p>
               </div>
             </div>
             <div className="principle">
               <span>02</span>
               <div>
-                <strong>La IA propone, tú apruebas</strong>
-                <p>Escrituras, comandos, recuerdos y preguntas esperan tu decisión.</p>
+                <strong>AI proposes, you approve</strong>
+                <p>Writes, commands, memories and questions wait for your decision.</p>
               </div>
             </div>
             <div className="principle">
               <span>03</span>
               <div>
-                <strong>Velocidad sin trampas</strong>
-                <p>Modo rápido con timeout de primer token y prioridad por latencia medida.</p>
+                <strong>Speed without tricks</strong>
+                <p>Fast mode with first-token timeout and priority based on measured latency.</p>
               </div>
             </div>
             <div className="principle">
               <span>04</span>
               <div>
-                <strong>Sin nube obligatoria</strong>
-                <p>Funciona con proveedores locales como Ollama o LM Studio y MCP en tu equipo.</p>
+                <strong>No mandatory cloud</strong>
+                <p>Works with local providers like Ollama or LM Studio and MCP on your machine.</p>
               </div>
             </div>
           </div>
@@ -946,14 +945,14 @@ function FAQ() {
     <section className="section" id="faq">
       <div className="container faq-grid">
         <div className="faq-intro reveal">
-          <span className="section-kicker">Preguntas frecuentes</span>
-          <h2>Lo importante, en claro.</h2>
+          <span className="section-kicker">Frequently asked questions</span>
+          <h2>The important stuff, made clear.</h2>
           <p>
-            ¿Tienes otra duda? Abre una issue en GitHub y la revisamos.
+            Have another question? Open an issue on GitHub and we&apos;ll take a look.
           </p>
           <a className="btn btn-secondary" href={GITHUB_ISSUES} target="_blank" rel="noreferrer">
             <MessageSquare size={16} />
-            Abrir una issue
+            Open an issue
           </a>
         </div>
         <div className="faq-list reveal" style={{ '--delay': '80ms' }}>
@@ -985,7 +984,7 @@ function FAQ() {
 
 function Access() {
   return (
-    <section className="access" id="acceso">
+    <section className="access" id="access">
       <div className="container">
         <div className="access-card reveal reveal-scale">
           <div className="access-glow" aria-hidden="true" />
@@ -994,31 +993,31 @@ function Access() {
               <span className="pulse-dot" />
               v0.1.0 · Windows · macOS · Linux
             </span>
-            <h2>Monta tu propio equipo de agentes.</h2>
+            <h2>Build your own team of agents.</h2>
             <p>
-              Los instaladores ya están listos para los tres sistemas. Descarga tu versión y sigue
-              la guía visual de avisos de Windows o macOS: te explicamos exactamente qué pantalla
-              verás y cómo continuar.
+              Installers are ready for all three platforms. Download your build and follow the
+              visual guide for Windows or macOS warnings: we show exactly what screen you&apos;ll
+              see and how to continue.
             </p>
             <div className="hero-ctas">
-              <a className="btn btn-primary btn-lg" href="#descargas">
+              <a className="btn btn-primary btn-lg" href="#downloads">
                 <Download size={17} />
-                Ir a descargas
+                Go to downloads
               </a>
               <a className="btn btn-secondary btn-lg" href={GITHUB_REPO} target="_blank" rel="noreferrer">
                 <Github size={17} />
-                Seguir en GitHub
+                Follow on GitHub
               </a>
             </div>
             <div className="platform-row">
               <span>
-                <Check size={14} /> Windows · disponible
+                <Check size={14} /> Windows · available
               </span>
               <span>
                 <Check size={14} /> macOS · universal
               </span>
               <span>
-                <Check size={14} /> Linux · disponible
+                <Check size={14} /> Linux · available
               </span>
             </div>
           </div>
@@ -1049,21 +1048,21 @@ function Footer() {
         <div className="footer-brand">
           <Brand />
           <p>
-            Copiloto de desarrollo local-first. Agentes que colaboran, herramientas bajo tu control
-            y datos que se quedan en tu equipo.
+            Local-first development copilot. Agents that collaborate, tools under your control and
+            data that stays on your machine.
           </p>
         </div>
         <div className="footer-col">
-          <span>Producto</span>
-          <a href="#funciones">Funciones</a>
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#descargas">Descargas</a>
-          <a href="#pantallas">Pantallas</a>
-          <a href="#seguridad">Seguridad</a>
+          <span>Product</span>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#screens">Screens</a>
+          <a href="#security">Security</a>
           <a href="#roadmap">Roadmap</a>
         </div>
         <div className="footer-col">
-          <span>Recursos</span>
+          <span>Resources</span>
           <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
             GitHub
           </a>
@@ -1071,28 +1070,28 @@ function Footer() {
             Issues
           </a>
           <a href={WEB_REPO} target="_blank" rel="noreferrer">
-            Código de la web
+            Website source
           </a>
-          <a href="#faq">Preguntas frecuentes</a>
-          <a href="#descargas">Instaladores</a>
+          <a href="#faq">FAQ</a>
+          <a href="#downloads">Installers</a>
         </div>
         <div className="footer-col">
-          <span>Compromiso</span>
+          <span>Commitment</span>
           <span className="footer-plain">
-            <ShieldCheck size={13} /> Sin cookies
+            <ShieldCheck size={13} /> No cookies
           </span>
           <span className="footer-plain">
-            <ShieldCheck size={13} /> Sin rastreadores
+            <ShieldCheck size={13} /> No trackers
           </span>
           <span className="footer-plain">
-            <ShieldCheck size={13} /> Sin venta de datos
+            <ShieldCheck size={13} /> No data selling
           </span>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Cognisphere Bot. Todos los derechos reservados.</span>
+        <span>© 2026 Cognisphere Bot. All rights reserved.</span>
         <span className="footer-local">
-          <span className="dot-on" /> Hecho para ejecutarse en tu equipo
+          <span className="dot-on" /> Built to run on your machine
         </span>
       </div>
     </footer>

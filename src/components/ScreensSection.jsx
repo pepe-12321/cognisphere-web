@@ -4,24 +4,24 @@ import { ArrowLeft, ArrowRight, Maximize2, X } from 'lucide-react';
 const SCREENS = [
   {
     id: 'home',
-    title: 'Tu equipo, listo para empezar',
-    caption: 'Arquitecto y Revisor vienen configurados. Crea bots, grupos y plantillas en segundos.',
+    title: 'Your team, ready to start',
+    caption: 'Architect and Reviewer come preconfigured. Create bots, groups and templates in seconds.',
     src: '/screens/app-home.png',
-    alt: 'Pantalla de inicio de Cognisphere Bot con los agentes Arquitecto y Revisor',
+    alt: 'Cognisphere Bot home screen with the Architect and Reviewer agents',
   },
   {
     id: 'chat',
-    title: 'Respuestas con código y contexto',
-    caption: 'Streaming en vivo, tablas, bloques de código, aprobaciones humanas y memoria por bot.',
+    title: 'Answers with code and context',
+    caption: 'Live streaming, tables, code blocks, human approvals and per-bot memory.',
     src: '/screens/app-chat.png',
-    alt: 'Conversación real de Cognisphere Bot con plan sugerido, tabla y bloque de código',
+    alt: 'Real Cognisphere Bot conversation with a suggested plan, table and code block',
   },
   {
     id: 'settings',
-    title: 'Ajustes, BYOK y privacidad',
-    caption: 'Proveedores, MCP, habilidades, rutinas, copias cifradas y términos en un mismo lugar.',
+    title: 'Settings, BYOK and privacy',
+    caption: 'Providers, MCP, skills, routines, encrypted backups and terms in one place.',
     src: '/screens/app-settings.png',
-    alt: 'Pantalla de Ajustes de Cognisphere Bot con perfil, almacenamiento cifrado y privacidad',
+    alt: 'Cognisphere Bot Settings screen with profile, encrypted storage and privacy',
   },
 ];
 
@@ -44,14 +44,14 @@ export function ScreensSection() {
   const current = active !== null ? SCREENS[active] : null;
 
   return (
-    <section className="section screens-section" id="pantallas">
+    <section className="section screens-section" id="screens">
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">Pantallas reales</span>
-          <h2>Así se ve por dentro.</h2>
+          <span className="section-kicker">Real screens</span>
+          <h2>See what it looks like inside.</h2>
           <p>
-            Capturas de la app de escritorio: sin maquetas de marketing, lo que ves es la interfaz
-            que vas a instalar. Pulsa cualquier pantalla para ampliarla.
+            Captures from the desktop app: no marketing mockups, what you see is the interface you
+            are going to install. Click any screen to enlarge it.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export function ScreensSection() {
               key={screen.id}
               onClick={() => setActive(index)}
               style={{ '--delay': `${index * 90}ms` }}
-              aria-label={`Ampliar pantalla: ${screen.title}`}
+              aria-label={`Enlarge screen: ${screen.title}`}
             >
               <span className="screen-frame">
                 <span className="screen-frame-bar" aria-hidden="true">
@@ -72,7 +72,7 @@ export function ScreensSection() {
                     <span />
                     <span />
                   </span>
-                  <span className="screen-frame-title">Cognisphere Bot · {screen.id === 'home' ? 'Chat' : screen.id === 'chat' ? 'Conversación' : 'Ajustes'}</span>
+                  <span className="screen-frame-title">Cognisphere Bot · {screen.id === 'home' ? 'Chat' : screen.id === 'chat' ? 'Conversation' : 'Settings'}</span>
                   <Maximize2 size={12} />
                 </span>
                 <img src={screen.src} alt={screen.alt} loading="lazy" />
@@ -99,18 +99,18 @@ export function ScreensSection() {
                 <button
                   type="button"
                   onClick={() => setActive((index) => (index - 1 + SCREENS.length) % SCREENS.length)}
-                  aria-label="Pantalla anterior"
+                  aria-label="Previous screen"
                 >
                   <ArrowLeft size={18} />
                 </button>
                 <button
                   type="button"
                   onClick={() => setActive((index) => (index + 1) % SCREENS.length)}
-                  aria-label="Pantalla siguiente"
+                  aria-label="Next screen"
                 >
                   <ArrowRight size={18} />
                 </button>
-                <button type="button" onClick={() => setActive(null)} aria-label="Cerrar">
+                <button type="button" onClick={() => setActive(null)} aria-label="Close">
                   <X size={18} />
                 </button>
               </div>

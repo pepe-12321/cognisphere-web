@@ -1,40 +1,40 @@
 # Cognisphere Bot — Web
 
-Sitio oficial de presentación de **Cognisphere Bot**, el copiloto de desarrollo local-first con agentes, grupos colaborativos, MCP, OpenCode y claves BYOK.
+Official website for **Cognisphere Bot**, the local-first development copilot with agents, collaborative groups, MCP, OpenCode and BYOK keys.
 
-- App de escritorio (código abierto, MIT): https://github.com/pepe-12321/cognisphere-bot
-- Web en producción: https://cognisphere-bot.vercel.app
-- Licencia de esta web: MIT (ver `LICENSE`).
+- Desktop app (open source, MIT): https://github.com/pepe-12321/cognisphere-bot
+- Live website: https://cognisphere-bot.vercel.app
+- License for this website: MIT (see `LICENSE`).
 
 ## Stack
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/)
-- CSS propio con tipografía local Geist (sin CDN ni peticiones externas)
-- Mascotas `BotAvatar` compartidas con la app de escritorio
-- Desplegado en [Vercel](https://vercel.com/)
+- Custom CSS with locally bundled Geist fonts (no CDN or external requests)
+- `BotAvatar` mascots shared with the desktop app
+- Deployed on [Vercel](https://vercel.com/)
 
-## Desarrollo local
+## Local development
 
 ```bash
 npm install
 npm run dev      # http://127.0.0.1:5173
-npm run build    # genera dist/
-npm run preview  # sirve la build de producción
+npm run build    # generates dist/
+npm run preview  # serves the production build
 ```
 
-## Estructura
+## Structure
 
-- `src/App.jsx` — landing completa: hero, funciones, cómo funciona, descargas, pantallas reales, seguridad, roadmap, FAQ y acceso.
-- `src/components/DownloadsSection.jsx` — selector macOS / Windows / Linux, descargas de instaladores y simuladores interactivos de avisos de SmartScreen y Gatekeeper.
-- `src/components/ScreensSection.jsx` — galería de capturas reales con lightbox.
-- `src/components/PlatformLogos.jsx` — iconos de plataforma.
-- `src/styles.css` — sistema visual (tema oscuro, acentos cálidos, responsive y animaciones).
-- `src/components/BotAvatar.tsx` + `botAvatarVariants.ts` — mascotas SVG animadas de la app.
-- `public/downloads/` — instaladores v0.1.0 (Windows, macOS universal y Linux).
-- `public/screens/` — capturas de la app de escritorio.
-- `public/` — favicon, imagen Open Graph y `robots.txt`.
-- `vercel.json` — cabeceras de seguridad, descarga de instaladores y caché de assets.
+- `src/App.jsx` — full landing page: hero, features, how it works, downloads, real screens, security, roadmap, FAQ and access.
+- `src/components/DownloadsSection.jsx` — macOS / Windows / Linux selector, installer downloads and interactive SmartScreen and Gatekeeper warning simulators.
+- `src/components/ScreensSection.jsx` — real app screenshot gallery with lightbox.
+- `src/components/PlatformLogos.jsx` — platform icons.
+- `src/styles.css` — visual system (dark theme, warm accents, responsive layout and animations).
+- `src/components/BotAvatar.tsx` + `botAvatarVariants.ts` — animated SVG mascots from the app.
+- `public/downloads/` — v0.1.0 installers (Windows, universal macOS and Linux).
+- `public/screens/` — desktop app screenshots.
+- `public/` — favicon, Open Graph image and `robots.txt`.
+- `vercel.json` — security headers, installer downloads and asset caching.
 
-## Privacidad
+## Privacy
 
-La web no usa cookies, analítica ni rastreadores. Las fuentes se sirven desde el propio sitio.
+The website uses no cookies, analytics or trackers. Fonts are served from the site itself.
