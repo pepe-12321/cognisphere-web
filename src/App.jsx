@@ -195,7 +195,7 @@ const FAQS = [
   },
   {
     q: 'Which platforms are available?',
-    a: 'Beta v0.1.0 is available for Windows (.exe and .msi installers), macOS universal (Apple Silicon and Intel, .dmg) and Linux (.deb, .rpm and .AppImage). You can download them in the Downloads section. The installers are not code-signed yet: on Windows you will see SmartScreen → More info → Run anyway, and on macOS Gatekeeper → right-click → Open; the website shows the exact screens.',
+    a: 'Beta v0.1.1 is available for Windows (.exe and .msi installers), macOS universal (Apple Silicon and Intel, .dmg) and Linux (.deb, .rpm and .AppImage). You can download them in the Downloads section. The installers are not code-signed yet: on Windows you will see SmartScreen → More info → Run anyway, and on macOS Gatekeeper → right-click → Open; the website shows the exact screens.',
   },
 ];
 
@@ -633,7 +633,7 @@ function Hero() {
         <div className="hero-copy">
           <div className="eyebrow-pill">
             <span className="pulse-dot" />
-            v0.1.0 available · Windows · macOS · Linux
+            v0.1.1 available · Windows · macOS · Linux
           </div>
           <h1>
             Your team of agents,
@@ -1062,7 +1062,7 @@ function Access() {
           <div className="access-copy">
             <span className="eyebrow-pill">
               <span className="pulse-dot" />
-              v0.1.0 · Windows · macOS · Linux
+              v0.1.1 · Windows · macOS · Linux
             </span>
             <h2>Build your own team of agents.</h2>
             <p>

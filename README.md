@@ -30,7 +30,7 @@ npm run preview  # serves the production build
 - `src/components/PlatformLogos.jsx` — platform icons.
 - `src/styles.css` — visual system (dark theme, warm accents, responsive layout and animations).
 - `src/components/BotAvatar.tsx` + `botAvatarVariants.ts` — animated SVG mascots from the app.
-- `public/downloads/` — v0.1.0 installers (Windows, universal macOS and Linux).
+- `public/downloads/` — v0.1.1 installers (Windows, universal macOS and Linux).
 - `public/screens/` — desktop app screenshots.
 - `public/` — favicon, Open Graph image and `robots.txt`.
 - `vercel.json` — security headers, installer downloads and asset caching.

@@ -28,8 +28,8 @@ const PLATFORMS = {
     downloads: [
       {
         label: 'Download universal DMG',
-        file: '/downloads/Cognisphere-Bot-0.1.0-universal.dmg',
-        meta: 'DMG · 6.3 MB',
+        file: '/downloads/Cognisphere-Bot-0.1.1-universal.dmg',
+        meta: 'DMG · 6.4 MB',
         primary: true,
       },
     ],
@@ -47,14 +47,14 @@ const PLATFORMS = {
     downloads: [
       {
         label: 'Download .exe installer',
-        file: '/downloads/Cognisphere-Bot-0.1.0-x64-setup.exe',
+        file: '/downloads/Cognisphere-Bot-0.1.1-x64-setup.exe',
         meta: 'NSIS · 2.5 MB',
         primary: true,
       },
       {
         label: 'Download .msi package',
-        file: '/downloads/Cognisphere-Bot-0.1.0-x64.msi',
-        meta: 'MSI · 3.2 MB',
+        file: '/downloads/Cognisphere-Bot-0.1.1-x64.msi',
+        meta: 'MSI · 3.3 MB',
         primary: false,
       },
     ],
@@ -72,19 +72,19 @@ const PLATFORMS = {
     downloads: [
       {
         label: 'Download .deb package',
-        file: '/downloads/Cognisphere-Bot-0.1.0-amd64.deb',
-        meta: 'Debian / Ubuntu · 4.0 MB',
+        file: '/downloads/Cognisphere-Bot-0.1.1-amd64.deb',
+        meta: 'Debian / Ubuntu · 4.1 MB',
         primary: true,
       },
       {
         label: 'Download .rpm package',
-        file: '/downloads/Cognisphere-Bot-0.1.0-x86_64.rpm',
-        meta: 'Fedora / RHEL · 4.0 MB',
+        file: '/downloads/Cognisphere-Bot-0.1.1-x86_64.rpm',
+        meta: 'Fedora / RHEL · 4.1 MB',
         primary: false,
       },
       {
         label: 'Download AppImage',
-        file: '/downloads/Cognisphere-Bot-0.1.0-amd64.AppImage',
+        file: '/downloads/Cognisphere-Bot-0.1.1-amd64.AppImage',
         meta: 'Portable · 79 MB',
         primary: false,
       },
@@ -163,7 +163,7 @@ function WindowsWarningDemo() {
         <div className={`smart-details ${expanded ? 'show' : ''}`}>
           <div>
             <span>App</span>
-            <strong>Cognisphere Bot 0.1.0</strong>
+            <strong>Cognisphere Bot 0.1.1</strong>
           </div>
           <div>
             <span>Publisher</span>
@@ -203,7 +203,7 @@ function WindowsWarningDemo() {
 
       <ol className="warn-steps" aria-label="Steps to install on Windows">
         {[
-          { n: 1, text: <>Open the downloaded <code>Cognisphere-Bot-0.1.0-x64-setup.exe</code> file.</> },
+          { n: 1, text: <>Open the downloaded <code>Cognisphere-Bot-0.1.1-x64-setup.exe</code> file.</> },
           { n: 2, text: <>If the blue screen appears, click <strong>More info</strong>.</> },
           { n: 3, text: <>The <strong>Run anyway</strong> button appears: click it.</> },
           { n: 4, text: <>Follow the wizard. The app installs for your user, with no administrator required.</> },
@@ -316,11 +316,11 @@ function MacWarningDemo() {
 
 function LinuxWarningDemo() {
   const commands = [
-    { label: 'Debian / Ubuntu (.deb)', cmd: 'sudo apt install ./Cognisphere-Bot-0.1.0-amd64.deb' },
-    { label: 'Fedora / RHEL (.rpm)', cmd: 'sudo dnf install ./Cognisphere-Bot-0.1.0-x86_64.rpm' },
+    { label: 'Debian / Ubuntu (.deb)', cmd: 'sudo apt install ./Cognisphere-Bot-0.1.1-amd64.deb' },
+    { label: 'Fedora / RHEL (.rpm)', cmd: 'sudo dnf install ./Cognisphere-Bot-0.1.1-x86_64.rpm' },
     {
       label: 'Portable AppImage',
-      cmd: 'chmod +x ./Cognisphere-Bot-0.1.0-amd64.AppImage && ./Cognisphere-Bot-0.1.0-amd64.AppImage',
+      cmd: 'chmod +x ./Cognisphere-Bot-0.1.1-amd64.AppImage && ./Cognisphere-Bot-0.1.1-amd64.AppImage',
     },
   ];
 
@@ -378,7 +378,7 @@ export function DownloadsSection() {
       <div className="downloads-glow glow-b" aria-hidden="true" />
       <div className="container">
         <div className="section-head reveal">
-          <span className="section-kicker">Downloads · v0.1.0</span>
+          <span className="section-kicker">Downloads · v0.1.1</span>
           <h2>Installers ready for your machine.</h2>
           <p>
             Pick your system and download. Because the beta does not have paid code-signing
@@ -440,7 +440,7 @@ export function DownloadsSection() {
                   <Icon size={30} />
                 </span>
                 <div>
-                  <span className="mini-kicker">Version 0.1.0 · Beta</span>
+                  <span className="mini-kicker">Version 0.1.1 · Beta</span>
                   <h3>{data.title}</h3>
                   <p>{data.subtitle}</p>
                 </div>
